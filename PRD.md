@@ -1,0 +1,92 @@
+# PRD — Sistem Parkir Motor Berbasis QR
+
+> Versi: 0.1 (draft) · Tech: Flutter (Android/iOS + Web) · Backend: Supabase
+
+## 1. Ringkasan
+Aplikasi parkir motor yang memakai QR Code sebagai akses masuk dan keluar. Pemilik motor mendaftarkan kendaraan terlebih dahulu (dari mana saja), lalu cukup scan QR saat masuk area parkir.
+
+## 2. Tujuan
+- Mempercepat proses masuk/keluar parkir tanpa tiket kertas.
+- Hanya kendaraan terdaftar yang bisa masuk.
+- Verifikasi kepemilikan lewat data STNK (nama, no polisi, no rangka).
+- Mencatat barang bawaan (opsional, mis. helm) lewat foto sebagai bukti tambahan.
+
+## 3. Peran Pengguna
+| Peran | Deskripsi | Platform utama |
+|---|---|---|
+| **Pengguna** | Pemilik motor; mendaftar, melihat QR, riwayat parkir | Aplikasi mobile + web |
+| **Petugas** | Scan QR di gerbang, cek data & foto barang | Aplikasi mobile (kamera) |
+| **Admin** | Kelola data kendaraan, petugas, laporan | Web |
+
+## 4. Alur Utama
+1. **Registrasi** — Pengguna login, isi data motor, (opsional) upload foto barang bawaan.
+2. **QR dibuat** — Sistem membuat QR unik per motor (status: aktif).
+3. **Masuk** — QR di-scan → sistem validasi → catat waktu masuk.
+4. **Keluar** — QR di-scan lagi → cocokkan sesi aktif → catat waktu keluar.
+
+## 5. Kebutuhan Fungsional
+
+### F1. Autentikasi
+- Daftar/login pengguna (email atau nomor HP).
+- Role: pengguna, petugas, admin.
+
+### F2. Registrasi Kendaraan (wajib)
+| Field | Aturan |
+|---|---|
+| Nomor polisi | Wajib, unik, format plat Indonesia, otomatis huruf besar |
+| Nama di STNK | Wajib |
+| Nomor rangka | Wajib, unik |
+- Satu pengguna boleh punya lebih dari satu motor.
+- Pendaftaran bisa dilakukan dari aplikasi maupun web, di lokasi mana pun.
+
+### F3. Barang Bawaan (opsional)
+- Upload 0–5 foto (kamera atau galeri), mis. helm, tas, jaket.
+- Boleh dikosongkan; tidak memblokir registrasi.
+- Foto dikompres sebelum upload.
+
+### F4. QR Code
+- Satu QR unik per motor, berisi token acak (bukan data pribadi langsung).
+- Ditampilkan di aplikasi/web, bisa disimpan sebagai gambar.
+- Bisa dinonaktifkan atau dibuat ulang bila hilang/bocor.
+
+### F5. Scan Masuk/Keluar
+- Petugas scan QR lewat kamera (aplikasi).
+- Hasil validasi: **Diizinkan**, **Ditolak** (QR tidak valid/nonaktif), atau **Sudah di dalam** (double entry).
+- Petugas melihat ringkasan: no polisi, nama, foto barang (jika ada).
+- Setiap kejadian tercatat: waktu, petugas, jenis (masuk/keluar).
+
+### F6. Riwayat
+- Pengguna: riwayat parkir motornya sendiri.
+- Admin/petugas: seluruh log, filter tanggal dan no polisi.
+
+### F7. Panel Admin (web)
+- CRUD kendaraan dan pengguna, kelola petugas.
+- Cari berdasarkan no polisi atau nomor rangka.
+- Nonaktifkan QR, lihat foto barang, ekspor laporan (CSV).
+
+## 6. Kebutuhan Non-Fungsional
+- **Keamanan:** data pribadi dienkripsi saat transit; akses berbasis role; foto hanya bisa dilihat petugas/admin/pemilik.
+- **Performa:** validasi scan < 2 detik pada koneksi normal.
+- **Kompatibilitas:** Android, iOS, dan browser modern.
+- **Responsif:** UI web adaptif (mobile/tablet/desktop).
+- **Privasi:** patuhi UU PDP; kumpulkan data seminimal mungkin.
+
+## 7. Di Luar Cakupan (v1)
+- Pembayaran/tarif parkir
+- Pembacaan plat otomatis (ANPR)
+- Multi-lokasi parkir
+- Parkir mobil
+
+## 8. Keputusan Terbuka
+- [x] Backend: **Supabase** (Postgres + Auth + Storage + RLS) — dipilih; satu platform gratis, Postgres asli, tanpa backend API terpisah
+- [ ] Apakah ada biaya parkir di versi berikutnya?
+- [ ] Verifikasi STNK: input manual saja atau upload foto STNK?
+- [ ] Scan oleh petugas saja, atau ada gerbang self-scan?
+- [ ] Apakah petugas harus menyetujui pendaftaran motor sebelum QR aktif?
+
+## 9. Kriteria Selesai (MVP)
+- [ ] Pengguna bisa daftar motor dan mendapat QR
+- [ ] Foto barang bawaan opsional berfungsi
+- [ ] Petugas bisa scan masuk dan keluar dengan hasil validasi yang benar
+- [ ] Log keluar-masuk tersimpan dan bisa dilihat admin
+- [ ] Berjalan di Android dan web

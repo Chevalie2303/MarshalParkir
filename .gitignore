@@ -1,0 +1,71 @@
+# .gitignore — QParkir
+#
+# Prinsip: semua KODE SUMBER dan KONFIGURASI ikut di-push.
+# Hanya artefak hasil generate dan rahasia yang dikecualikan.
+#
+# Yang dikecualikan di sini adalah file yang:
+#   a) dibuat ulang otomatis oleh `flutter pub get` / `flutter run`, atau
+#   b) berisi kredensial, atau
+#   c) melebihi batas 100 MB per file GitHub.
+
+# =============================================================================
+# Artefak build Flutter — dibuat ulang otomatis (1,5 GB + 306 MB)
+# `flutter run` akan membuatnya kembali. TIDAK perlu di-push.
+# =============================================================================
+.dart_tool/
+build/
+.packages
+.pub-cache/
+.pub/
+coverage/
+
+# =============================================================================
+# IDE — spesifik per mesin, bukan bagian dari kode
+# =============================================================================
+*.iml
+.idea/
+.vscode/
+
+# =============================================================================
+# Platform — file yang digenerate Gradle / Xcode / CocoaPods
+# =============================================================================
+android/.gradle/
+android/local.properties
+android/app/debug/
+android/app/profile/
+android/app/release/
+android/key.properties
+*.jks
+*.keystore
+ios/Pods/
+ios/.symlinks/
+ios/Flutter/Flutter.framework
+ios/Flutter/Flutter.podspec
+ios/Flutter/ephemeral/
+
+# =============================================================================
+# Runtime web — digenerate saat `flutter build web`
+# =============================================================================
+web/flutter_service_worker.js
+
+# =============================================================================
+# ⚠️ RAHASIA — jangan pernah di-push
+# =============================================================================
+.env
+.env.*
+!.env.example
+*.log
+
+# =============================================================================
+# Sistem operasi
+# =============================================================================
+.DS_Store
+
+# =============================================================================
+# CATATAN: file berikut SENGAJA IKUT di-push
+# =============================================================================
+# pubspec.lock                    → kunci versi dependensi agar tim identik
+# .metadata                       → metadata proyek Flutter
+# .flutter-plugins-dependencies   → daftar plugin (kecil, membantu CLI)
+# semua file di lib/, test/, web/, android/, ios/, supabase/, scripts/, tool/
+# semua dokumen .md
