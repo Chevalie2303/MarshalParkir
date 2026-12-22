@@ -1,4 +1,4 @@
-/// Kumpulan widget reusable design system QParkir.
+/// Kumpulan widget reusable design system dan layout adaptif QParkir.
 ///
 /// Gunakan barrel import:
 /// ```dart
@@ -12,4 +12,9 @@
 /// - `AppCard` dan `VehicleSummaryCard`
 /// - `SensitiveInfoCard` dan `SensitiveInfoItem` (sensor anti-intip + ikon mata)
 /// - `AppLoadingView`, `AppEmptyView`, `AppErrorView`, `AppCalloutBanner`
+/// - `AppNavItem` dan `AppNavPresets` (preset navigasi pengguna, petugas, admin)
+/// - `AdaptiveBottomNav` (navigasi bawah mobile)
+/// - `AdaptiveSideRail` (sidebar gelap tablet/desktop dengan toggle collapse)
+/// - `AdaptiveScaffold` (shell responsif mobile/tablet/desktop + drawer > 5 menu)
+/// - `AdaptiveContentContainer` dan `AdaptiveGrid`
 library;
