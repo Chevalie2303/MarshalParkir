@@ -241,4 +241,71 @@ class AppStrings {
   static const String qrSavedDialogSubtitle =
       'Gambar kartu QR telah disimpan. QR aman dibagikan karena hanya memuat token acak tanpa data pribadi.';
   static const String qrDoneCta = 'Selesai';
+
+  // Scan QR screen
+  static const String scanScreenTitle = 'Scan QR Gerbang';
+  static const String scanGuidePrimary =
+      'Arahkan kamera ke kode QR pada ponsel atau kendaraan';
+  static const String scanGuideSecondary =
+      'Validasi sesi masuk dan keluar dilakukan otomatis';
+  static const String scanReadyTitle = 'Siap memindai';
+  static const String scanReadySubtitle =
+      'Pindai QR kendaraan untuk mencatat masuk atau keluar.';
+  static const String scanValidatingMessage = 'Memvalidasi kode QR...';
+  static const String scanFlashOn = 'Matikan lampu kilat';
+  static const String scanFlashOff = 'Nyalakan lampu kilat';
+  static const String scanManualButton = 'Input Kode / Plat Manual';
+  static const String scanCameraFallbackTitle = 'Kamera tidak tersedia';
+  static const String scanCameraFallbackSubtitle =
+      'Izin kamera ditolak atau perangkat tidak memiliki kamera. Gunakan input manual nomor polisi atau kode token di bawah.';
+
+  // Manual scan sheet
+  static const String scanManualTitle = 'Input Kode / Plat Manual';
+  static const String scanManualSubtitle =
+      'Cadangan saat kamera terkendala atau stiker QR sulit terbaca.';
+  static const String scanManualFieldLabel = 'Nomor Polisi atau Kode Token';
+  static const String scanManualFieldHint =
+      'Contoh: B 1234 XYZ atau QP-7F2A-91C3';
+  static const String scanManualSubmitCta = 'Validasi Sekarang';
+  static const String scanManualErrRequired =
+      'Nomor polisi atau kode token wajib diisi.';
+  static const String scanManualErrTooShort = 'Masukkan minimal 4 karakter.';
+
+  // Scan result outcomes
+  static const String scanResAllowedEntryTitle = 'Akses Masuk Diizinkan';
+  static const String scanResAllowedExitTitle = 'Akses Keluar Diizinkan';
+  static const String scanResAllowedEntrySub =
+      'Kendaraan terverifikasi, silakan masuk area parkir.';
+  static const String scanResAllowedExitSub =
+      'Sesi parkir selesai, kendaraan diperbolehkan keluar.';
+  static const String scanResAllowedCallout =
+      'Sesi tercatat otomatis. Pastikan nomor polisi dan barang bawaan sesuai sebelum kendaraan melintas.';
+  static const String scanResRejectedTitle = 'Akses Ditolak';
+  static const String scanResRejectedSub =
+      'Kode QR tidak terdaftar atau sudah dinonaktifkan.';
+  static const String scanResRejectedCallout =
+      'Akses diblokir sistem. Minta pengendara memeriksa status QR atau mendaftar di QParkir.';
+  static const String scanResInsideTitle = 'Sudah di Dalam';
+  static const String scanResInsideSub =
+      'Terdeteksi sesi parkir aktif (mencegah scan masuk ganda).';
+  static const String scanResInsideCallout =
+      'Kendaraan masih tercatat di dalam area parkir. Lanjutkan scan keluar atau kembali ke scanner.';
+  static const String scanResFieldPlate = 'Nomor Polisi';
+  static const String scanResFieldToken = 'Kode Terpindai';
+  static const String scanResFieldStatus = 'Status';
+  static const String scanResFieldTime = 'Waktu';
+  static const String scanResFieldDuration = 'Durasi Parkir';
+  static const String scanResFieldBelongings = 'Barang Bawaan';
+  static const String scanResNoBelongings = 'Tidak ada foto barang terdaftar';
+  static const String scanResNextCta = 'Scan Berikutnya';
+  static const String scanResBackCta = 'Kembali';
+  static const String scanResReportCta = 'Laporkan Insiden';
+  static const String scanResProcessExitCta = 'Proses Scan Keluar';
+
+  // Incident reported dialog
+  static const String scanIncidentTitle = 'Insiden Dilaporkan';
+  static const String scanIncidentSubPrefix = 'Percobaan akses tidak valid (';
+  static const String scanIncidentSubSuffix =
+      ') telah dicatat untuk ditinjau Admin.';
+  static const String scanIncidentBackCta = 'Kembali ke Scanner';
 }
