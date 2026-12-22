@@ -212,4 +212,33 @@ class AppStrings {
   static const String vehicleErrChassisRequired = 'Nomor rangka wajib diisi.';
   static const String vehicleErrChassisInvalid =
       'Nomor rangka harus 5 sampai 17 karakter huruf/angka tanpa I, O, Q.';
+
+  // QR access card & detail motor
+  static const String qrScreenTitle = 'Kartu Akses QR';
+  static const String qrTokenPrivacyTag = 'Token Acak · Bebas Data Pribadi';
+  static const String qrParkingInside = 'Sedang Parkir';
+  static const String qrParkingOutside = 'Di Luar Area';
+  static const String qrStatusActive = 'QR Aktif';
+  static const String qrStatusInactive = 'QR Nonaktif';
+  static const String qrVerifiedInfoTitle = 'Informasi Terverifikasi';
+  static const String qrFieldStnkName = 'Nama di STNK';
+  static const String qrFieldChassis = 'Nomor Rangka';
+  static const String qrFieldRegisteredSince = 'Terdaftar Sejak';
+  static const String qrFieldBelongings = 'Barang Bawaan';
+  static const String qrRegenerateLink = 'QR bocor? Buat ulang token baru';
+  static const String qrSaveButton = 'Simpan QR';
+  static const String qrHistoryButton = 'Riwayat Parkir';
+  static const String qrEmptyTitle = 'Kartu QR belum tersedia';
+  static const String qrEmptySubtitle =
+      'Daftarkan motor terlebih dahulu untuk menerbitkan kartu QR akses parkir.';
+  static const String qrRegenDialogTitle = 'Buat Ulang Token QR?';
+  static const String qrRegenDialogSubPrefix = 'Token lama (';
+  static const String qrRegenDialogSubSuffix =
+      ') akan langsung dinonaktifkan. Cetak ulang stiker bila QR terpasang pada kendaraan.';
+  static const String qrRegenConfirmCta = 'Ya, Terbitkan Token Baru';
+  static const String qrCancelCta = 'Batal';
+  static const String qrSavedDialogTitle = 'Kartu QR Tersimpan';
+  static const String qrSavedDialogSubtitle =
+      'Gambar kartu QR telah disimpan. QR aman dibagikan karena hanya memuat token acak tanpa data pribadi.';
+  static const String qrDoneCta = 'Selesai';
 }
