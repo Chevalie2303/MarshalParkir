@@ -147,4 +147,69 @@ class AppStrings {
       'Konfirmasi kata sandi wajib diisi.';
   static const String authErrConfirmMismatch =
       'Konfirmasi kata sandi tidak sama.';
+
+  // Vehicle registration header & steps
+  static const String vehicleRegTitle = 'Daftar Motor Baru';
+  static const String vehicleRegStep1 =
+      'Langkah 1 dari 3 · Identitas Kendaraan';
+  static const String vehicleRegStep2 =
+      'Langkah 2 dari 3 · Siap Simpan & Barang Opsional';
+  static const String vehicleRegStep3 =
+      'Langkah 3 dari 3 · Menerbitkan Kartu QR';
+
+  // Live normalized plate preview
+  static const String vehiclePlatePreviewLabel =
+      'PRATINJAU PLAT TERNORMALISASI';
+  static const String vehiclePlatePreviewEmpty = 'Belum diisi';
+  static const String vehiclePlateFormatValid = 'Format Valid';
+  static const String vehiclePlateFormatInvalid = 'Perlu Perbaikan';
+
+  // Vehicle registration fields & helpers
+  static const String vehiclePlateLabel = 'Nomor Polisi';
+  static const String vehiclePlateHint = 'Contoh: B 1234 XYZ';
+  static const String vehiclePlateHelper =
+      'Otomatis huruf besar dan tanpa spasi berlebih';
+  static const String vehicleStnkNameLabel = 'Nama Sesuai STNK';
+  static const String vehicleStnkNameHint =
+      'Masukkan nama pemilik sesuai STNK';
+  static const String vehicleChassisLabel = 'Nomor Rangka (VIN)';
+  static const String vehicleChassisHint = 'Contoh: MH1JM2110NK123456';
+  static const String vehicleChassisHelper =
+      '5 sampai 17 karakter huruf/angka (tanpa I, O, Q)';
+
+  // Belonging photos (optional 0-5)
+  static const String vehiclePhotosLabel = 'Foto Barang Bawaan';
+  static const String vehiclePhotosOptionalPrefix = 'Opsional';
+  static const String vehiclePhotosAttachedPrefix = 'Terlampir';
+  static const String vehiclePhotosAddTitle =
+      'Ketuk untuk tambah foto helm, tas, atau jaket';
+  static const String vehiclePhotosAddSubtitle =
+      'Opsional, maks. 5 foto. Dikompres sebelum unggah ke penyimpanan privat.';
+  static const String vehiclePhotosLimitReached =
+      'Batas maksimal 5 foto telah tercapai.';
+  static const String vehiclePhotosRemoveTooltip = 'Hapus foto';
+
+  // Submit & privacy hint
+  static const String vehicleRegSubmitCta = 'Simpan & Terbitkan QR';
+  static const String vehicleRegPrivacyHint =
+      'QR yang diterbitkan hanya berisi token acak. Data STNK dan nomor rangka Anda disensor otomatis pada tampilan kartu QR.';
+
+  // Registration success dialog
+  static const String vehicleRegSuccessTitle = 'Motor Berhasil Terdaftar';
+  static const String vehicleRegSuccessSubPrefix = 'Plat ';
+  static const String vehicleRegSuccessSubSuffix =
+      ' telah terdaftar dan kartu QR akses aktif siap digunakan di gerbang.';
+  static const String vehicleRegSuccessCtaQr = 'Lihat Kartu QR Sekarang';
+  static const String vehicleRegSuccessCtaHome = 'Kembali ke Beranda';
+
+  // Vehicle validation messages
+  static const String vehicleErrPlateRequired = 'Nomor polisi wajib diisi.';
+  static const String vehicleErrPlateInvalid =
+      'Format nomor polisi Indonesia tidak valid (contoh: B 1234 XYZ).';
+  static const String vehicleErrStnkRequired = 'Nama sesuai STNK wajib diisi.';
+  static const String vehicleErrStnkTooShort =
+      'Nama di STNK minimal 3 karakter.';
+  static const String vehicleErrChassisRequired = 'Nomor rangka wajib diisi.';
+  static const String vehicleErrChassisInvalid =
+      'Nomor rangka harus 5 sampai 17 karakter huruf/angka tanpa I, O, Q.';
 }
