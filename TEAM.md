@@ -25,7 +25,7 @@ Acuan tugas rinci: `TASKS.md` · Struktur teknis: `ARCHITECTURE.md`
 **Implementasi UI (Flutter)**
 - [x] `core/theme/app_theme.dart` dan widget reusable di `core/widgets/`
 - [x] Layout adaptif: bottom nav (mobile) dan side rail (desktop)
-- [ ] Layar login/daftar, form registrasi motor, tampilan QR, layar scan, hasil scan, riwayat
+- [x] Layar login/daftar, form registrasi motor, tampilan QR, layar scan, hasil scan, riwayat
 - [ ] Uji kegunaan (usability test) ke minimal 3–5 calon pengguna, lalu revisi
 
 **Layar utama yang perlu didesain**

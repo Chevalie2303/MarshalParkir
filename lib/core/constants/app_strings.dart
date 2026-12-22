@@ -308,4 +308,30 @@ class AppStrings {
   static const String scanIncidentSubSuffix =
       ') telah dicatat untuk ditinjau Admin.';
   static const String scanIncidentBackCta = 'Kembali ke Scanner';
+
+  // Parking history screen
+  static const String historyScreenTitle = 'Riwayat Parkir';
+  static const String historyScreenSubtitle =
+      'Catatan aktivitas keluar-masuk kendaraan';
+  static const String historyFilterAll = 'Semua';
+  static const String historyFilterEntry = 'Masuk';
+  static const String historyFilterExit = 'Keluar';
+  static const String historyFilterRejected = 'Ditolak';
+  static const String historySearchLabel = 'Cari Nomor Polisi atau Gerbang';
+  static const String historySearchHint = 'Contoh: B 1234 XYZ';
+  static const String historySummaryTotal = 'Total Catatan';
+  static const String historySummaryEntry = 'Masuk';
+  static const String historySummaryExit = 'Keluar';
+  static const String historySummaryRejected = 'Ditolak';
+  static const String historyTypeEntry = 'Masuk';
+  static const String historyTypeExit = 'Keluar';
+  static const String historyTypeRejected = 'Akses Ditolak';
+  static const String historyEmptyTitle = 'Belum ada riwayat parkir';
+  static const String historyEmptySubtitle =
+      'Aktivitas masuk dan keluar setelah QR dipindai di gerbang akan muncul di sini.';
+  static const String historyFilterEmptyTitle =
+      'Tidak ada riwayat yang cocok';
+  static const String historyFilterEmptySubtitle =
+      'Ubah filter status atau kata kunci pencarian untuk melihat catatan lainnya.';
+  static const String historyResetFilterCta = 'Reset Filter';
 }
