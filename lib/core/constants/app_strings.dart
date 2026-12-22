@@ -60,4 +60,91 @@ class AppStrings {
   static const String navCloseMenu = 'Tutup menu navigasi';
   static const String navCollapseSidebar = 'Perkecil sidebar';
   static const String navExpandSidebar = 'Perluas sidebar';
+
+  // Auth role switcher
+  static const String authRoleOwner = 'Pemilik Motor';
+  static const String authRoleOfficer = 'Petugas Gerbang';
+
+  // Auth hero copy
+  static const String authOwnerHeroTitle = 'Parkir motor lebih cepat dengan QR.';
+  static const String authOwnerHeroSubtitle =
+      'Validasi QR di gerbang, terverifikasi STNK, dan tercatat rapi tanpa antre.';
+  static const String authOfficerHeroTitle = 'Validasi gerbang lebih cepat.';
+  static const String authOfficerHeroSubtitle =
+      'Mode Petugas Gerbang untuk memindai QR kendaraan, memeriksa STNK, dan foto barang bawaan.';
+  static const String authRegisterHeroTitle = 'Daftar akun QParkir.';
+  static const String authRegisterHeroSubtitle =
+      'Satu akun untuk mendaftarkan motor, menyimpan kartu QR, dan memantau riwayat parkir.';
+  static const String authHighlightQr =
+      'Token QR acak tanpa data pribadi (sesuai UU PDP)';
+  static const String authHighlightStnk =
+      'Verifikasi kepemilikan kendaraan berbasis data STNK';
+  static const String authHighlightMulti =
+      'Dukungan multi-motor dan riwayat keluar-masuk lengkap';
+
+  // Login form copy
+  static const String authLoginOwnerTitle = 'Masuk ke akun';
+  static const String authLoginOwnerSubtitle =
+      'Gunakan email atau nomor HP yang terdaftar';
+  static const String authLoginOfficerTitle = 'Masuk Petugas Gerbang';
+  static const String authLoginOfficerSubtitle =
+      'Akun petugas aktif tercatat di setiap log pemindaian';
+  static const String authIdentifierLabel = 'Email atau Nomor HP';
+  static const String authIdentifierHint = 'nama@contoh.com atau 08xxxxxxxxxx';
+  static const String authEmailLabel = 'Email';
+  static const String authEmailHint = 'nama@contoh.com';
+  static const String authPhoneOptionalLabel = 'Nomor HP (Opsional)';
+  static const String authPhoneHint = '08xxxxxxxxxx';
+  static const String authFullNameLabel = 'Nama Lengkap';
+  static const String authFullNameHint = 'Nama sesuai identitas';
+  static const String authPasswordLabel = 'Kata Sandi';
+  static const String authPasswordHint = 'Masukkan kata sandi';
+  static const String authConfirmPasswordLabel = 'Konfirmasi Kata Sandi';
+  static const String authConfirmPasswordHint = 'Ulangi kata sandi';
+  static const String authForgotPassword = 'Lupa kata sandi?';
+  static const String authLoginOwnerCta = 'Masuk Sekarang';
+  static const String authLoginOfficerCta = 'Masuk Mode Petugas';
+  static const String authNoAccountPrompt = 'Belum punya akun?';
+  static const String authRegisterLink = 'Daftar Akun';
+
+  // Register form copy
+  static const String authRegisterTitle = 'Buat akun baru';
+  static const String authRegisterSubtitle =
+      'Lengkapi data dasar untuk mulai mendaftarkan motor Anda';
+  static const String authRegisterCta = 'Daftar Sekarang';
+  static const String authHaveAccountPrompt = 'Sudah punya akun?';
+  static const String authLoginLink = 'Masuk';
+  static const String authRegisterPrivacyNote =
+      'Akun baru otomatis berperan sebagai Pemilik Motor. Data Anda dilindungi sesuai prinsip privasi UU PDP.';
+
+  // Reset password dialog copy
+  static const String authResetTitle = 'Reset Kata Sandi';
+  static const String authResetSubtitle =
+      'Masukkan email terdaftar untuk menerima tautan pengaturan ulang kata sandi.';
+  static const String authResetCta = 'Kirim Tautan Reset';
+  static const String authResetSentMessage =
+      'Permintaan reset sandi telah dikirim. Periksa kotak masuk email Anda.';
+  static const String authClose = 'Tutup';
+
+  // Auth validation messages
+  static const String authErrIdentifierRequired =
+      'Email atau nomor HP wajib diisi.';
+  static const String authErrIdentifierInvalid =
+      'Masukkan format email atau nomor HP Indonesia yang valid.';
+  static const String authErrEmailRequired = 'Email wajib diisi.';
+  static const String authErrEmailInvalid = 'Format email tidak valid.';
+  static const String authErrPhoneInvalid =
+      'Format nomor HP tidak valid (contoh: 081234567890).';
+  static const String authErrNameRequired = 'Nama lengkap wajib diisi.';
+  static const String authErrNameTooShort =
+      'Nama lengkap minimal 3 karakter.';
+  static const String authErrPasswordRequired = 'Kata sandi wajib diisi.';
+  static const String authErrPasswordMinLogin =
+      'Kata sandi minimal 6 karakter.';
+  static const String authErrPasswordMinRegister =
+      'Kata sandi minimal 8 karakter.';
+  static const String authErrConfirmRequired =
+      'Konfirmasi kata sandi wajib diisi.';
+  static const String authErrConfirmMismatch =
+      'Konfirmasi kata sandi tidak sama.';
 }
