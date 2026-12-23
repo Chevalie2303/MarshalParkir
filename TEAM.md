@@ -47,8 +47,8 @@ Acuan tugas rinci: `TASKS.md` · Struktur teknis: `ARCHITECTURE.md`
 - [ ] Setup CI sederhana (`flutter analyze` dan `flutter test`)
 
 ### Zakia — Kendaraan, Barang Bawaan & QR
-- [ ] Form registrasi motor: no polisi, nama STNK, nomor rangka (logika + validator)
-- [ ] Normalisasi no polisi
+- [x] Form registrasi motor: no polisi, nama STNK, nomor rangka (logika + validator)
+- [x] Normalisasi no polisi
 - [ ] Daftar motor milik pengguna, edit/hapus
 - [ ] Upload foto barang bawaan (opsional, maks 5): pilih, kompres, upload, hapus
 - [ ] Generate `qrToken` acak dan tampilkan QR

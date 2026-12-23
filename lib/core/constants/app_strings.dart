@@ -8,4 +8,44 @@ class AppStrings {
 
   static const String appName = 'QParkir';
   static const String appTagline = 'Parkir motor cukup dengan QR';
+
+  // Registrasi kendaraan
+  static const String vehicleRegisterTitle = 'Daftarkan Motor';
+  static const String vehicleRegisterSubtitle =
+      'Isi data sesuai STNK. Satu motor akan mendapat satu QR unik.';
+  static const String vehiclePlateLabel = 'Nomor Polisi';
+  static const String vehiclePlateHint = 'Contoh: B 1234 XYZ';
+  static const String vehiclePlateNormalizedPrefix = 'Akan disimpan sebagai: ';
+  static const String vehicleStnkNameLabel = 'Nama di STNK';
+  static const String vehicleStnkNameHint = 'Masukkan nama pemilik di STNK';
+  static const String vehicleChassisLabel = 'Nomor Rangka';
+  static const String vehicleChassisHint = 'Contoh: MH1JFZ110KK123456';
+  static const String vehiclePhotoOptionalNote =
+      'Foto barang bawaan bersifat opsional dan dapat ditambahkan setelah motor terdaftar.';
+  static const String vehicleSubmitButton = 'Daftarkan Motor';
+  static const String vehicleSubmittingButton = 'Menyimpan...';
+  static const String vehicleRegisterAnotherButton = 'Daftarkan Motor Lain';
+  static const String vehicleRegisterSuccessTitle = 'Motor Berhasil Terdaftar';
+  static const String vehicleRegisterSuccessMessage =
+      'Kendaraan Anda sudah tersimpan dan siap digunakan.';
+  static const String vehicleClearFormButton = 'Reset';
+
+  // Validasi & error registrasi kendaraan
+  static const String vehicleErrPlateRequired = 'Nomor polisi wajib diisi.';
+  static const String vehicleErrPlateInvalid =
+      'Format nomor polisi tidak valid (contoh: B 1234 XYZ).';
+  static const String vehicleErrStnkRequired = 'Nama di STNK wajib diisi.';
+  static const String vehicleErrStnkTooShort =
+      'Nama di STNK minimal 3 karakter.';
+  static const String vehicleErrChassisRequired = 'Nomor rangka wajib diisi.';
+  static const String vehicleErrChassisInvalid =
+      'Nomor rangka harus 5–17 karakter alfanumerik (tanpa I, O, Q).';
+  static const String vehicleErrDuplicatePlate =
+      'Nomor polisi sudah terdaftar di sistem.';
+  static const String vehicleErrDuplicateChassis =
+      'Nomor rangka sudah terdaftar di sistem.';
+  static const String vehicleErrDuplicateGeneric =
+      'Data kendaraan sudah terdaftar di sistem.';
+  static const String vehicleErrInvalidCheck =
+      'Data kendaraan tidak memenuhi syarat. Periksa kembali isian Anda.';
 }

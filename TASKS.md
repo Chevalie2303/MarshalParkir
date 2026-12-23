@@ -18,9 +18,9 @@ Kerjakan berurutan. Centang bila selesai.
 - [ ] Route guard berdasarkan role
 
 ## Fase 2 — Registrasi Kendaraan
-- [ ] Form: no polisi, nama STNK, nomor rangka
-- [ ] Validator + normalisasi no polisi
-- [ ] Cek keunikan no polisi & nomor rangka (constraint UNIQUE + handle error 23505)
+- [x] Form: no polisi, nama STNK, nomor rangka
+- [x] Validator + normalisasi no polisi
+- [x] Cek keunikan no polisi & nomor rangka (constraint UNIQUE + handle error 23505)
 - [ ] Daftar motor milik pengguna
 
 ## Fase 3 — Barang Bawaan (opsional)
