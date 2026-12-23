@@ -49,7 +49,7 @@ Acuan tugas rinci: `TASKS.md` · Struktur teknis: `ARCHITECTURE.md`
 ### Zakia — Kendaraan, Barang Bawaan & QR
 - [x] Form registrasi motor: no polisi, nama STNK, nomor rangka (logika + validator)
 - [x] Normalisasi no polisi
-- [ ] Daftar motor milik pengguna, edit/hapus
+- [x] Daftar motor milik pengguna, edit/hapus
 - [ ] Upload foto barang bawaan (opsional, maks 5): pilih, kompres, upload, hapus
 - [ ] Generate `qrToken` acak dan tampilkan QR
 - [ ] Simpan QR sebagai gambar; nonaktifkan / buat ulang QR

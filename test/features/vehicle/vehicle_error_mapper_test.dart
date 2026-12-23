@@ -70,6 +70,16 @@ void main() {
       expect(result.message, AppStrings.vehicleErrInvalidCheck);
     });
 
+    test('memetakan PGRST116 ke NotFoundFailure', () {
+      const error = PostgrestException(
+        message: 'JSON object requested, multiple (or no) rows returned',
+        code: 'PGRST116',
+      );
+      final result = VehicleErrorMapper.map(error);
+      expect(result, isA<NotFoundFailure>());
+      expect(result.message, AppStrings.vehicleErrNotFound);
+    });
+
     test('memetakan error tak dikenal tanpa membocorkan detail', () {
       final result = VehicleErrorMapper.map(
         Exception('sensitive stnk_name=Zakia'),

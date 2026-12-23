@@ -48,4 +48,29 @@ class AppStrings {
       'Data kendaraan sudah terdaftar di sistem.';
   static const String vehicleErrInvalidCheck =
       'Data kendaraan tidak memenuhi syarat. Periksa kembali isian Anda.';
+  static const String vehicleErrNotFound = 'Kendaraan tidak ditemukan.';
+
+  // Daftar motor, edit, dan hapus
+  static const String vehicleListTitle = 'Motor Saya';
+  static const String vehicleListEmptyTitle = 'Belum ada motor terdaftar';
+  static const String vehicleListEmptySubtitle =
+      'Daftarkan motor pertama Anda untuk mulai menggunakan QR parkir.';
+  static const String vehicleListRetryButton = 'Coba Lagi';
+  static const String vehicleListRefreshTooltip = 'Muat ulang';
+  static const String vehicleStatusInside = 'Di dalam';
+  static const String vehicleStatusOutside = 'Di luar';
+  static const String vehicleQrActive = 'QR Aktif';
+  static const String vehicleQrInactive = 'QR Nonaktif';
+  static const String vehicleEditAction = 'Edit';
+  static const String vehicleDeleteAction = 'Hapus';
+  static const String vehicleEditDialogTitle = 'Edit Data Motor';
+  static const String vehicleSaveButton = 'Simpan';
+  static const String vehicleSavingButton = 'Menyimpan...';
+  static const String vehicleCancelButton = 'Batal';
+  static const String vehicleUpdateSuccess = 'Data motor berhasil diperbarui.';
+  static const String vehicleDeleteDialogTitle = 'Hapus Motor?';
+  static const String vehicleDeleteDialogMessage =
+      'Menghapus motor ini juga akan menghapus foto barang bawaan dan riwayat parkir terkait. Tindakan ini tidak bisa dibatalkan.';
+  static const String vehicleDeleteConfirmButton = 'Hapus';
+  static const String vehicleDeleteSuccess = 'Motor berhasil dihapus.';
 }

@@ -19,4 +19,36 @@ class VehicleRepositoryImpl implements VehicleRepository {
       throw VehicleErrorMapper.map(error);
     }
   }
+
+  @override
+  Future<List<Vehicle>> getMyVehicles() async {
+    try {
+      final rows = await _dataSource.fetchMyVehicles();
+      return rows.map(Vehicle.fromJson).toList();
+    } catch (error) {
+      throw VehicleErrorMapper.map(error);
+    }
+  }
+
+  @override
+  Future<Vehicle> updateVehicle({
+    required String id,
+    required VehicleRegistrationInput input,
+  }) async {
+    try {
+      final row = await _dataSource.updateVehicle(id: id, input: input);
+      return Vehicle.fromJson(row);
+    } catch (error) {
+      throw VehicleErrorMapper.map(error);
+    }
+  }
+
+  @override
+  Future<void> deleteVehicle(String id) async {
+    try {
+      await _dataSource.deleteVehicle(id);
+    } catch (error) {
+      throw VehicleErrorMapper.map(error);
+    }
+  }
 }

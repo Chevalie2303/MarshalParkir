@@ -65,6 +65,10 @@ class VehicleErrorMapper {
       );
     }
 
+    if (code == 'PGRST116') {
+      return const NotFoundFailure(AppStrings.vehicleErrNotFound);
+    }
+
     return const UnknownFailure();
   }
 }

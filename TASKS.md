@@ -21,7 +21,7 @@ Kerjakan berurutan. Centang bila selesai.
 - [x] Form: no polisi, nama STNK, nomor rangka
 - [x] Validator + normalisasi no polisi
 - [x] Cek keunikan no polisi & nomor rangka (constraint UNIQUE + handle error 23505)
-- [ ] Daftar motor milik pengguna
+- [x] Daftar motor milik pengguna
 
 ## Fase 3 — Barang Bawaan (opsional)
 - [ ] Pilih foto dari kamera/galeri (maks 5)

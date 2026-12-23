@@ -27,6 +27,20 @@ class _FakeVehicleRepository implements VehicleRepository {
       createdAt: DateTime.utc(2026, 12, 23),
     );
   }
+
+  @override
+  Future<List<Vehicle>> getMyVehicles() async => const <Vehicle>[];
+
+  @override
+  Future<Vehicle> updateVehicle({
+    required String id,
+    required VehicleRegistrationInput input,
+  }) async {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<void> deleteVehicle(String id) async {}
 }
 
 void main() {
