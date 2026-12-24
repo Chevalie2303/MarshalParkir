@@ -63,6 +63,7 @@ Aplikasi parkir motor yang memakai QR Code sebagai akses masuk dan keluar. Pemil
 - CRUD kendaraan dan pengguna, kelola petugas.
 - Cari berdasarkan no polisi atau nomor rangka.
 - Nonaktifkan QR, lihat foto barang, ekspor laporan (CSV).
+- **Catatan Pendapatan Parkir (khusus Admin):** otomatis menghitung tarif tetap **Rp 2.000** setiap kali satu motor tercatat selesai parkir (`scan keluar` / `type = 'out'`), menampilkan rekap harian, 7 hari, bulanan, daftar transaksi selesai parkir, serta menyertakan kolom `fee_idr` di ekspor CSV. Tidak ditampilkan ke pengguna/petugas.
 
 ## 6. Kebutuhan Non-Fungsional
 - **Keamanan:** data pribadi dienkripsi saat transit; akses berbasis role; foto hanya bisa dilihat petugas/admin/pemilik.
@@ -72,14 +73,14 @@ Aplikasi parkir motor yang memakai QR Code sebagai akses masuk dan keluar. Pemil
 - **Privasi:** patuhi UU PDP; kumpulkan data seminimal mungkin.
 
 ## 7. Di Luar Cakupan (v1)
-- Pembayaran/tarif parkir
+- Pembayaran online / payment gateway & tarif progresif per jam (v1 hanya pencatatan pendapatan flat Rp 2.000 khusus Admin)
 - Pembacaan plat otomatis (ANPR)
 - Multi-lokasi parkir
 - Parkir mobil
 
 ## 8. Keputusan Terbuka
 - [x] Backend: **Supabase** (Postgres + Auth + Storage + RLS) — dipilih; satu platform gratis, Postgres asli, tanpa backend API terpisah
-- [ ] Apakah ada biaya parkir di versi berikutnya?
+- [x] Biaya parkir: tarif flat **Rp 2.000 / motor selesai parkir**, dicatat otomatis di backend & khusus untuk rekap keuangan Admin (tanpa payment gateway di v1)
 - [ ] Verifikasi STNK: input manual saja atau upload foto STNK?
 - [ ] Scan oleh petugas saja, atau ada gerbang self-scan?
 - [ ] Apakah petugas harus menyetujui pendaftaran motor sebelum QR aktif?

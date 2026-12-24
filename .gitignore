@@ -62,8 +62,20 @@ web/flutter_service_worker.js
 .DS_Store
 
 # =============================================================================
-# CATATAN: file berikut SENGAJA IKUT di-push
+# ECC (agent harness) — konfigurasi lokal OpenCode
+# Hapus baris ini bila ingin berbagi setup ECC ke tim.
 # =============================================================================
+.opencode/
+
+# =============================================================================
+# FigCraft — file desain TIDAK di-ignore.
+# `designs/` berisi sumber desain (.figcraft) + hasil ekspor, dan ikut di-push.
+# Hanya file sementara FigCraft yang diabaikan:
+*.figcraft.lock
+designs/.autosave/
+
+# =============================================================================
+# CATATAN: file berikut SENGAJA IKUT di-push
 # pubspec.lock                    → kunci versi dependensi agar tim identik
 # .metadata                       → metadata proyek Flutter
 # .flutter-plugins-dependencies   → daftar plugin (kecil, membantu CLI)

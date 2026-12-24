@@ -92,6 +92,7 @@ Tiap fitur: `data/`, `domain/`, `presentation/`.
 | vehicle_id | uuid | FK → `vehicles.id` |
 | plate_number | text | salinan untuk laporan |
 | type | text | `in` \| `out` (CHECK) |
+| fee_idr | integer | default `0`; otomatis `2000` saat `type = 'out'` (khusus rekap Admin) |
 | officer_id | uuid | FK → `users.id` |
 | created_at | timestamptz | default `now()` |
 
@@ -142,9 +143,11 @@ menghasilkan *double entry*.
 ### Fungsi RPC pendukung
 | Fungsi | Kegunaan |
 |---|---|
-| `scan_vehicle(qr_token)` | Scan utama lewat token QR |
+| `scan_vehicle(qr_token)` | Scan utama lewat token QR (otomatis catat `fee_idr = 2000` saat `out`) |
 | `scan_by_plate(plat)` | Fallback web bila kamera tidak tersedia |
 | `regenerate_qr_token(vehicle_id)` | Buat ulang token bila QR bocor/hilang |
+| `admin_revenue_summary()` | **Khusus Admin:** ringkasan jumlah selesai parkir & total Rp 2.000 (hari ini, 7 hari, bulan ini) |
+| `admin_revenue_records(days, limit)` | **Khusus Admin:** daftar catatan pendapatan per motor selesai parkir |
 | `current_user_role()` | Helper RLS: role pengguna aktif |
 
 ## 4. Storage

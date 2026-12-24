@@ -17,9 +17,10 @@ Acuan tugas rinci: `TASKS.md` · Struktur teknis: `ARCHITECTURE.md`
 **Desain**
 - [ ] Alur pengguna (user flow) untuk 3 peran: pengguna, petugas, admin
 - [ ] Wireframe semua layar (mobile + web)
-- [ ] Desain visual high-fidelity + prototype interaktif (Figma)
-- [ ] Design system: warna, tipografi, spacing, komponen (tombol, input, kartu, status)
-- [ ] Desain state: loading, error, kosong, hasil scan (diizinkan/ditolak/double entry)
+- [x] Desain visual high-fidelity (FigCraft — `designs/qparkir-app.figcraft`, 10 layar)
+- [x] Design system: warna, tipografi, spacing, komponen (tombol, input, kartu, status)
+- [x] Desain state hasil scan (diizinkan/ditolak/sudah di dalam); state loading/error/kosong menyusul di kode
+- [ ] Prototype interaktif (alur antar layar) di FigCraft
 - [ ] Panduan responsif (mobile < 600, tablet, desktop)
 
 **Implementasi UI (Flutter)**

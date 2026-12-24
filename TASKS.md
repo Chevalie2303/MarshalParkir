@@ -43,7 +43,8 @@ Kerjakan berurutan. Centang bila selesai.
 ## Fase 6 — Riwayat & Admin
 - [ ] Riwayat parkir pengguna
 - [ ] Panel admin web: daftar motor, pencarian, log, nonaktifkan QR
-- [ ] Ekspor CSV
+- [ ] Panel admin web: catatan & rekap pendapatan flat Rp 2.000 per motor selesai parkir (`admin_revenue_summary`, `admin_revenue_records`)
+- [ ] Ekspor CSV (termasuk kolom `fee_idr`)
 
 ## Fase 7 — Keamanan & Rilis
 - [ ] Supabase RLS (tabel) & Storage policy per role

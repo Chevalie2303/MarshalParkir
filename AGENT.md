@@ -51,6 +51,15 @@ Ikuti `ARCHITECTURE.md` (feature-first). Jangan membuat folder di luar struktur 
 - Bila ada kebutuhan yang ambigu atau bertentangan dengan PRD, **tanya dulu**, jangan berasumsi.
 - Setiap selesai tugas, jelaskan singkat apa yang diubah dan cara mengujinya.
 
+## Desain (FigCraft)
+Sumber desain ada di `designs/` (format `.figcraft`), dikelola lewat MCP server `figcraft`.
+Baca `designs/README.md` untuk token warna, tipografi, dan konvensi penamaan.
+- Jangan mengarang warna/ukuran font: ambil dari token di `designs/` → `lib/app/theme.dart`.
+- Komponen desain (tombol, input, badge, kartu) dipetakan ke widget di `lib/core/widgets/`.
+- Sebelum implementasi layar, pastikan frame-nya sudah berstatus *Ready for dev*.
+- Butuh versi Figma? Jalankan `./designs/figma/export-untuk-figma.sh`, lalu ikuti
+  `designs/figma/README.md` (jalur paling andal: drag & drop `designs/figma/svg/*.svg`).
+
 ## Perintah Umum
 ```bash
 flutter pub get
@@ -59,4 +68,8 @@ flutter run                    # mobile
 flutter analyze
 flutter test
 dart run build_runner build --delete-conflicting-outputs
+
+# desain (FigCraft)
+figcraft-cli info designs/qparkir-app.figcraft
+figcraft-cli render designs/qparkir-app.figcraft -o designs/exports/preview.png --scale 2
 ```
