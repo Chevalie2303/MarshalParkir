@@ -334,4 +334,177 @@ class AppStrings {
   static const String historyFilterEmptySubtitle =
       'Ubah filter status atau kata kunci pencarian untuk melihat catatan lainnya.';
   static const String historyResetFilterCta = 'Reset Filter';
+  static const String historyAvgDurationLabel = 'Rata-rata Durasi';
+  static const String historySessionsThisMonth = 'Sesi Bulan Ini';
+  static const String historyRejectedNotice =
+      'Percobaan akses dengan QR tidak aktif tercatat otomatis untuk keamanan area parkir Anda.';
+
+  // Auth hero glass badge
+  static const String authHeroBadge = 'Token QR Acak · Aman UU PDP';
+  static const String authOfficerHeroBadge = 'Shift Aktif · Gerbang Utama';
+
+  // Scan live status pill
+  static const String scanLiveBadgePrefix = 'LIVE · ';
+  static const String scanFlashActivePrefix = 'FLASH AKTIF · ';
+
+  // User home screen (`Pengguna/Beranda`)
+  static const String homeGreetingPrefix = 'Selamat datang,';
+  static const String homeBannerTitle = 'Tunjukkan QR di Gerbang';
+  static const String homeBannerSubtitleSuffix =
+      'motor terdaftar · Ketuk untuk buka QR';
+  static const String homeInsideCountSuffix = 'Motor di Dalam';
+  static const String homeQuickRegister = '+ Daftar';
+  static const String homeQuickQr = 'Kartu QR';
+  static const String homeQuickOfficer = 'Petugas';
+  static const String homeMyVehiclesTitle = 'Motor Saya';
+  static const String homeAddVehicleLink = '+ Tambah';
+  static const String homeVehicleInside = 'Di dalam';
+  static const String homeVehicleOutside = 'Di luar';
+  static const String homeLastActivityTitle = 'Aktivitas Terakhir';
+  static const String homeEmptyVehiclesTitle = 'Belum ada motor terdaftar';
+  static const String homeEmptyVehiclesSubtitle =
+      'Daftarkan motor Anda untuk menerbitkan kartu QR akses parkir.';
+  static const String homeEmptyVehiclesCta = 'Daftar Motor Pertama';
+  static const String homeNoActivityText = 'Belum ada aktivitas parkir tercatat.';
+
+  // Profile & UU PDP privacy sheet (`Pengguna/Profil`)
+  static const String profileTitle = 'Profil & Peran';
+  static const String profileVerifiedOwnerBadge = 'Pemilik Motor Terverifikasi';
+  static const String profileRoleSectionHeader = 'ALIH PERAN PROTOTIPE';
+  static const String profileOfficerModeTitle = 'Mode Petugas Gerbang';
+  static const String profileOfficerModeSubtitle =
+      'Pindai QR kamera & 3 status validasi';
+  static const String profileAddVehicleTitle = 'Tambah Motor Baru';
+  static const String profileAddVehicleSubtitle =
+      'Daftarkan kendaraan kedua atau baru';
+  static const String profileAdminWebTitle = 'Panel Admin Web';
+  static const String profileAdminWebSubtitle =
+      'Pantau kapasitas, grafik & ekspor CSV';
+  static const String profileSettingsSectionHeader = 'PENGATURAN AKUN';
+  static const String profilePrivacyTitle = 'Keamanan & Privasi (UU PDP)';
+  static const String profileNotifTitle = 'Notifikasi Akses Gerbang';
+  static const String profileVersionNote =
+      'QParkir Mobile v1.0 · Panel Admin di halaman Panel Admin Web';
+  static const String profileSignOutCta = 'Keluar dari Akun';
+
+  static const String privacySheetTitle = 'Keamanan & Privasi Data';
+  static const String privacySheetSubtitle =
+      'Kepatuhan UU PDP & Row-Level Security';
+  static const String privacyPointQr =
+      'QR hanya berisi token acak 32-byte — tanpa nama STNK atau nomor rangka.';
+  static const String privacyPointStorage =
+      'Foto barang disimpan di bucket privat dengan Signed URL sementara.';
+  static const String privacyPointRls =
+      'Supabase RLS aktif: akses data ketat per peran.';
+  static const String privacySheetAcknowledge = 'Mengerti';
+
+  // Panel Admin Web (`designs/exports/10..18*.png`)
+  static const String adminQuickActionHeader = 'Aksi Cepat';
+  static const String adminDownloadCsvToday = 'Unduh CSV Hari Ini';
+  static const String adminFooterName = 'Admin QParkir';
+  static const String adminFooterSubtitle = 'Super Admin · Aktif';
+  static const String adminLiveLabel = 'Live';
+  static const String adminSearchHint = 'Cari plat, nama, atau petugas...';
+  static const String adminExportCsvButton = 'Ekspor CSV';
+  static const String adminFlatFeeBadge =
+      'Tarif Tetap: Rp 2.000 / motor selesai';
+
+  static const String adminDashboardBreadcrumb = 'Dashboard Operasional';
+  static const String adminDashboardSubtitle =
+      'Ringkasan operasional parkir & pencatatan pendapatan flat Rp 2.000/motor selesai';
+  static const String adminKpiTotalVehicles = 'Total Motor';
+  static const String adminKpiParkedNow = 'Sedang Parkir';
+  static const String adminKpiRevenueToday = 'Pendapatan Hari Ini';
+  static const String adminKpiRejected = 'Akses Ditolak';
+  static const String adminTrafficChartTitle = 'Arus Kendaraan';
+  static const String adminTrafficChartSubtitle =
+      'Total pemindaian keluar-masuk 7 hari terakhir';
+  static const String adminVehicleStatusTitle = 'Status Motor';
+  static const String adminVehicleStatusSubtitle =
+      'Distribusi kapasitas saat ini';
+  static const String adminVehiclesRegisteredSuffix = 'motor terdaftar';
+  static const String adminInsideAreaLabel = 'Di dalam area';
+  static const String adminOutsideAreaLabel = 'Di luar area';
+  static const String adminRecentActivityTitle = 'Aktivitas Gerbang Terbaru';
+
+  static const String adminVehiclesBreadcrumb = 'Data Motor Terdaftar';
+  static const String adminVehiclesSubtitle =
+      'Kelola kendaraan terverifikasi STNK, cek foto barang bawaan, dan kontrol status aktif QR.';
+  static const String adminFilterAllVehicles = 'Semua Motor';
+  static const String adminFilterInactiveQr = 'QR Nonaktif';
+  static const String adminInactiveQrWarning =
+      'QR berstatus Nonaktif otomatis ditolak oleh fungsi RPC scan_vehicle di seluruh gerbang hingga diaktifkan kembali atau diterbitkan token baru.';
+  static const String adminViewDetailCta = 'Lihat Detail';
+
+  static const String adminUsersBreadcrumb = 'Manajemen Pengguna';
+  static const String adminUsersSubtitle =
+      'Daftar akun pemilik kendaraan terdaftar dengan kebijakan akses Row-Level Security (role: user).';
+  static const String adminUsersCardTitle = 'Daftar Pemilik Kendaraan';
+  static const String adminUserVerified = 'Terverifikasi';
+
+  static const String adminOfficersBreadcrumb = 'Manajemen Petugas';
+  static const String adminOfficersSubtitle =
+      'Kelola akun peran officer, penugasan gerbang, dan pemantauan aktivitas pemindaian per shift.';
+  static const String adminOfficersCardTitle = 'Daftar Petugas Gerbang';
+  static const String adminAddOfficerCta = '+ Tambah Petugas';
+  static const String adminOfficerOnDuty = 'Bertugas';
+  static const String adminOfficerScheduled = 'Terjadwal';
+
+  static const String adminLogsBreadcrumb = 'Riwayat Log Parkir';
+  static const String adminLogsSubtitle =
+      'Audit lengkap seluruh transaksi masuk, keluar (+Rp 2.000 otomatis saat selesai), dan penolakan.';
+  static const String adminFilterAllLogs = 'Semua Log';
+  static const String adminFilterRejectedLogs = 'Akses Ditolak';
+
+  static const String adminRevenueBreadcrumb = 'Catatan Pendapatan Parkir';
+  static const String adminRevenueTitle = 'Pendapatan Parkir';
+  static const String adminRevenueSubtitle =
+      'Perhitungan otomatis Rp 2.000 setiap kendaraan tercatat selesai parkir (scan keluar) — khusus Admin.';
+  static const String adminRevenueKpiToday = 'Pendapatan Hari Ini';
+  static const String adminRevenueKpiWeek = 'Pendapatan 7 Hari';
+  static const String adminRevenueKpiMonth = 'Pendapatan Bulan Ini';
+  static const String adminRevenueKpiFlatFee = 'Tarif Flat Aktif';
+  static const String adminRevenueAutoOnExit = 'Otomatis saat scan keluar';
+  static const String adminRevenueTabToday = 'Hari Ini';
+  static const String adminRevenueTabWeek = 'Rekap 7 Hari';
+  static const String adminRevenueExportRecap = 'Ekspor Rekap CSV';
+  static const String adminRevenueFooterToday =
+      'Total Pendapatan Tercatat Hari Ini (Khusus Admin)';
+  static const String adminRevenueFooterWeek =
+      'Total Akumulasi Pendapatan 7 Hari Terakhir (Khusus Admin)';
+
+  static const String adminCsvBreadcrumb = 'Laporan & Ekspor CSV';
+  static const String adminCsvTitle = 'Laporan CSV';
+  static const String adminCsvSubtitle =
+      'Unduh rekap operasional parkir beserta perhitungan pendapatan Rp 2.000/motor selesai.';
+  static const String adminCsvPreviewTitle =
+      'Pratinjau Berkas CSV (Log & Pendapatan Rp 2.000)';
+  static const String adminCsvPreviewSubtitle =
+      'Kolom fee_idr otomatis bernilai 2000 pada setiap transaksi keluar (out) dan 0 saat masuk.';
+  static const String adminCsvDownloadCta = 'Unduh Laporan CSV';
+  static const String adminCsvReadyPick = 'Siap Unduh';
+  static const String adminCsvSelectedPick = 'Periode Dipilih';
+  static const String adminCsvSummaryExited = 'Motor Selesai Parkir';
+  static const String adminCsvSummaryTotal = 'Total Pendapatan';
+  static const String adminCsvSummaryAnomaly = 'Anomali / Akses Ditolak';
+
+  // Admin modals
+  static const String adminModalVehicleTitle = 'Detail Kendaraan & Kontrol QR';
+  static const String adminModalBelongingsHeader =
+      'Foto Barang Bawaan (Bucket Privat · Signed URL)';
+  static const String adminModalQrWarning =
+      'Bila QR hilang atau disalahgunakan, nonaktifkan segera agar akses kendaraan langsung ditolak di seluruh gerbang.';
+  static const String adminModalDeactivateQr = 'Nonaktifkan QR';
+  static const String adminModalActivateQr = 'Aktifkan Kembali QR';
+  static const String adminModalAddOfficerTitle = 'Tambah Akun Petugas Gerbang';
+  static const String adminModalAddOfficerSub =
+      'Akun baru otomatis diberi peran officer untuk akses pemindai QR.';
+  static const String adminModalOfficerNameLabel = 'Nama Lengkap';
+  static const String adminModalOfficerEmailLabel = 'Email Petugas';
+  static const String adminModalShiftLabel = 'Penugasan Shift & Gerbang';
+  static const String adminModalGuardNote =
+      'Role officer dilindungi trigger guard_user_role di Postgres.';
+  static const String adminModalSaveOfficer = 'Simpan Petugas';
+  static const String adminModalCsvReadyTitle = 'Laporan CSV Siap Diunduh';
+  static const String adminModalCsvDone = 'Selesai';
 }

@@ -24,9 +24,11 @@ Acuan tugas rinci: `TASKS.md` · Struktur teknis: `ARCHITECTURE.md`
 - [ ] Panduan responsif (mobile < 600, tablet, desktop)
 
 **Implementasi UI (Flutter)**
-- [x] `core/theme/app_theme.dart` dan widget reusable di `core/widgets/`
+- [x] `core/theme/app_theme.dart` (`AppColors`, `AppGradients`, `AppTokens`) dan widget reusable di `core/widgets/`
 - [x] Layout adaptif: bottom nav (mobile) dan side rail (desktop)
 - [x] Layar login/daftar, form registrasi motor, tampilan QR, layar scan, hasil scan, riwayat
+- [x] Beranda pengguna (`UserHomeScreen`), Detail Motor/QR bergaya FigCraft, Profil & Privasi UU PDP (`ProfileScreen`, `PrivacyUuPdpSheet`)
+- [x] Panel Admin Web lengkap (`AdminShellScreen`: 7 menu — Dashboard, Data Motor, Pengguna, Petugas, Riwayat Log, Pendapatan, Laporan CSV + 3 modal)
 - [ ] Uji kegunaan (usability test) ke minimal 3–5 calon pengguna, lalu revisi
 
 **Layar utama yang perlu didesain**

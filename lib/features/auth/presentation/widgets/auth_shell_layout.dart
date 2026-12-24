@@ -12,6 +12,7 @@ class AuthShellLayout extends StatelessWidget {
     required this.heroSubtitle,
     required this.formContent,
     this.highlights = const <String>[],
+    this.heroBadgeLabel = AppStrings.authHeroBadge,
     super.key,
   });
 
@@ -19,12 +20,51 @@ class AuthShellLayout extends StatelessWidget {
   final String heroSubtitle;
   final Widget formContent;
   final List<String> highlights;
+  final String? heroBadgeLabel;
 
-  static const LinearGradient _brandGradient = LinearGradient(
-    begin: Alignment.topLeft,
-    end: Alignment.bottomRight,
-    colors: <Color>[AppColors.primary900, AppColors.primary500],
-  );
+  Widget _wrapHeroBackdrop(Widget child) {
+    return DecoratedBox(
+      decoration: const BoxDecoration(gradient: AppGradients.loginHero),
+      child: ClipRect(
+        child: Stack(
+          children: <Widget>[
+            Positioned(
+              top: -54,
+              right: -46,
+              child: IgnorePointer(
+                child: Container(
+                  width: 196,
+                  height: 196,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AppColors.neutral0.withValues(alpha: 0.08),
+                    border: Border.all(
+                      color: AppColors.neutral0.withValues(alpha: 0.16),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+            Positioned(
+              bottom: -64,
+              left: -38,
+              child: IgnorePointer(
+                child: Container(
+                  width: 164,
+                  height: 164,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AppColors.brandBlueLight.withValues(alpha: 0.16),
+                  ),
+                ),
+              ),
+            ),
+            child,
+          ],
+        ),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -83,9 +123,48 @@ class AuthShellLayout extends StatelessWidget {
         Text(
           heroSubtitle,
           style: (large ? AppTypography.body : AppTypography.small).copyWith(
-            color: const Color(0xFFDBEAFE),
+            color: AppColors.blueSkySoft,
           ),
         ),
+        if (heroBadgeLabel != null && heroBadgeLabel!.isNotEmpty) ...<Widget>[
+          const SizedBox(height: AppSpacing.md),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+            decoration: BoxDecoration(
+              color: AppColors.neutral0.withValues(alpha: 0.14),
+              borderRadius: AppRadius.pillAll,
+              border: Border.all(
+                color: AppColors.neutral0.withValues(alpha: 0.28),
+              ),
+            ),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: <Widget>[
+                Container(
+                  width: 8,
+                  height: 8,
+                  decoration: const BoxDecoration(
+                    color: Color(0xFF34D399),
+                    shape: BoxShape.circle,
+                  ),
+                ),
+                const SizedBox(width: 8),
+                Flexible(
+                  child: Text(
+                    heroBadgeLabel!,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 12,
+                      fontWeight: FontWeight.w600,
+                      color: AppColors.neutral0,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
         if (showHighlights && highlights.isNotEmpty) ...<Widget>[
           const SizedBox(height: AppSpacing.lg),
           for (final item in highlights)
@@ -121,9 +200,8 @@ class AuthShellLayout extends StatelessWidget {
     return Scaffold(
       backgroundColor: surface,
       body: SingleChildScrollView(
-        child: DecoratedBox(
-          decoration: const BoxDecoration(gradient: _brandGradient),
-          child: Column(
+        child: _wrapHeroBackdrop(
+          Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
               SafeArea(
@@ -178,10 +256,8 @@ class AuthShellLayout extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     crossAxisAlignment: CrossAxisAlignment.stretch,
                     children: <Widget>[
-                      DecoratedBox(
-                        decoration:
-                            const BoxDecoration(gradient: _brandGradient),
-                        child: Padding(
+                      _wrapHeroBackdrop(
+                        Padding(
                           padding: const EdgeInsets.all(AppSpacing.lg),
                           child: _buildHeroContent(
                             large: false,
@@ -229,10 +305,8 @@ class AuthShellLayout extends StatelessWidget {
                       children: <Widget>[
                         Expanded(
                           flex: 5,
-                          child: DecoratedBox(
-                            decoration:
-                                const BoxDecoration(gradient: _brandGradient),
-                            child: Padding(
+                          child: _wrapHeroBackdrop(
+                            Padding(
                               padding: const EdgeInsets.all(AppSpacing.xl),
                               child: Center(
                                 child: _buildHeroContent(

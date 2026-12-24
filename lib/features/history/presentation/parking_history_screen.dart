@@ -15,6 +15,7 @@ class ParkingHistoryScreen extends StatefulWidget {
     this.isLoading = false,
     this.errorMessage,
     this.showSearch = false,
+    this.averageDurationLabel,
     this.initialFilter = ParkingHistoryFilter.all,
     this.onRetry,
     this.onEntryTap,
@@ -26,6 +27,7 @@ class ParkingHistoryScreen extends StatefulWidget {
   final bool isLoading;
   final String? errorMessage;
   final bool showSearch;
+  final String? averageDurationLabel;
   final ParkingHistoryFilter initialFilter;
   final VoidCallback? onRetry;
   final ValueChanged<ParkingHistoryEntry>? onEntryTap;
@@ -89,7 +91,6 @@ class _ParkingHistoryScreenState extends State<ParkingHistoryScreen> {
   }
 
   Widget _buildSummaryGrid(BuildContext context) {
-    final qp = context.qpColors;
     final total = widget.entries.length;
     final entryCount =
         widget.entries.where((e) => e.type == ParkingLogType.entry).length;
@@ -98,45 +99,101 @@ class _ParkingHistoryScreenState extends State<ParkingHistoryScreen> {
     final rejectedCount =
         widget.entries.where((e) => e.type == ParkingLogType.rejected).length;
 
-    Widget statCard(String label, int value, Color accent) {
-      return AppCard(
-        padding: const EdgeInsets.all(AppSpacing.md),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          mainAxisSize: MainAxisSize.min,
+    return Container(
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.md,
+      ),
+      decoration: BoxDecoration(
+        gradient: AppGradients.heroHeader,
+        borderRadius: AppRadius.lgAll,
+        boxShadow: AppShadows.cardElevation(Theme.of(context).brightness),
+      ),
+      child: IntrinsicHeight(
+        child: Row(
           children: <Widget>[
-            Text('$value', style: AppTypography.title.copyWith(color: accent)),
-            const SizedBox(height: 2),
-            Text(
-              label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: AppTypography.caption.copyWith(
-                color: qp.mutedText,
-                fontWeight: FontWeight.w500,
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: <Widget>[
+                  Text(
+                    '$total',
+                    style: AppTypography.title.copyWith(
+                      color: AppColors.neutral0,
+                      fontWeight: FontWeight.w800,
+                    ),
+                  ),
+                  const SizedBox(height: 2),
+                  const Text(
+                    AppStrings.historySummaryTotal,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: TextStyle(
+                      fontSize: 12,
+                      color: AppColors.blueSkySoft,
+                      fontWeight: FontWeight.w500,
+                    ),
+                  ),
+                ],
               ),
+            ),
+            Container(
+              width: 1,
+              margin: const EdgeInsets.symmetric(horizontal: AppSpacing.md),
+              color: AppColors.neutral0.withValues(alpha: 0.28),
+            ),
+            Expanded(
+              child: widget.averageDurationLabel != null &&
+                      widget.averageDurationLabel!.isNotEmpty
+                  ? Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisSize: MainAxisSize.min,
+                      children: <Widget>[
+                        Text(
+                          widget.averageDurationLabel!,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: AppTypography.title.copyWith(
+                            color: AppColors.neutral0,
+                            fontWeight: FontWeight.w800,
+                          ),
+                        ),
+                        const SizedBox(height: 2),
+                        const Text(
+                          AppStrings.historyAvgDurationLabel,
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            fontSize: 12,
+                            color: AppColors.blueSkySoft,
+                            fontWeight: FontWeight.w500,
+                          ),
+                        ),
+                      ],
+                    )
+                  : Wrap(
+                      spacing: AppSpacing.md,
+                      runSpacing: AppSpacing.xs,
+                      children: <Widget>[
+                        _StripMiniStat(
+                          label: AppStrings.historySummaryEntry,
+                          count: entryCount,
+                        ),
+                        _StripMiniStat(
+                          label: AppStrings.historySummaryExit,
+                          count: exitCount,
+                        ),
+                        _StripMiniStat(
+                          label: AppStrings.historySummaryRejected,
+                          count: rejectedCount,
+                        ),
+                      ],
+                    ),
             ),
           ],
         ),
-      );
-    }
-
-    return AdaptiveGrid(
-      mobileColumns: 2,
-      tabletColumns: 4,
-      desktopColumns: 4,
-      spacing: AppSpacing.sm,
-      runSpacing: AppSpacing.sm,
-      children: <Widget>[
-        statCard(
-          AppStrings.historySummaryTotal,
-          total,
-          Theme.of(context).colorScheme.onSurface,
-        ),
-        statCard(AppStrings.historySummaryEntry, entryCount, qp.success),
-        statCard(AppStrings.historySummaryExit, exitCount, qp.secondaryText),
-        statCard(AppStrings.historySummaryRejected, rejectedCount, qp.danger),
-      ],
+      ),
     );
   }
 
@@ -215,6 +272,14 @@ class _ParkingHistoryScreenState extends State<ParkingHistoryScreen> {
                   ),
                 ],
               ],
+            if (_selectedFilter == ParkingHistoryFilter.rejected &&
+                filtered.isNotEmpty) ...<Widget>[
+              const SizedBox(height: AppSpacing.xs),
+              const AppCalloutBanner(
+                tone: AppCalloutTone.danger,
+                message: AppStrings.historyRejectedNotice,
+              ),
+            ],
           ],
         ),
       ),
@@ -231,6 +296,40 @@ class _ParkingHistoryScreenState extends State<ParkingHistoryScreen> {
         title: const Text(AppStrings.historyScreenTitle),
       ),
       body: SafeArea(child: _buildBody(context)),
+    );
+  }
+}
+
+class _StripMiniStat extends StatelessWidget {
+  const _StripMiniStat({required this.label, required this.count});
+
+  final String label;
+  final int count;
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      children: <Widget>[
+        Text(
+          '$count',
+          style: const TextStyle(
+            fontSize: 18,
+            fontWeight: FontWeight.w800,
+            color: AppColors.neutral0,
+            height: 1.2,
+          ),
+        ),
+        Text(
+          label,
+          style: const TextStyle(
+            fontSize: 11,
+            color: AppColors.blueSkySoft,
+            fontWeight: FontWeight.w500,
+          ),
+        ),
+      ],
     );
   }
 }
