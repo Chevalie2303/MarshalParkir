@@ -1,6 +1,18 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
 
 import '../core/constants/user_role.dart';
+import '../core/widgets/widgets.dart';
+import '../features/admin/presentation/admin_panel_page.dart';
+import '../features/auth/presentation/auth_controller.dart';
+import '../features/auth/presentation/login_page.dart';
+import '../features/auth/presentation/register_page.dart';
+import '../features/history/presentation/parking_history_page.dart';
+import '../features/qr/presentation/vehicle_qr_page.dart';
+import '../features/scan/presentation/officer_scan_page.dart';
+import '../features/vehicle/presentation/user_shell_page.dart';
+import '../features/vehicle/presentation/vehicle_registration_page.dart';
 
 /// Guard berbasis role untuk [AppRouter] (`TASKS.md` Fase 1).
 class RoleRouteGuard {
@@ -47,30 +59,107 @@ class RoleRouteGuard {
   }
 }
 
-/// Konfigurasi routing global.
-///
-/// Route per fitur ditambahkan saat fitur dikerjakan.
-/// Guard berdasarkan role dipasang di sini (lihat `TASKS.md` Fase 1).
+class _AuthRefreshNotifier extends ChangeNotifier {
+  _AuthRefreshNotifier(Ref ref) {
+    ref.listen<AuthSessionState>(authSessionProvider, (_, _) {
+      notifyListeners();
+    });
+  }
+}
+
+/// Konfigurasi routing global QParkir.
 class AppRouter {
   const AppRouter._();
 
-  /// Path route — kumpulkan di satu tempat agar tidak ada typo antar fitur.
   static const String splash = '/';
   static const String login = '/login';
   static const String register = '/register';
   static const String home = '/home';
+  static const String registerVehicle = '/home/register-vehicle';
   static const String vehicleDetail = '/home/vehicle/:id';
   static const String scan = '/scan';
   static const String history = '/history';
   static const String admin = '/admin';
 
+  static List<RouteBase> buildRoutes() => <RouteBase>[
+        GoRoute(
+          path: splash,
+          builder: (context, state) => const Scaffold(
+            body: SafeArea(child: AppLoadingView()),
+          ),
+        ),
+        GoRoute(
+          path: login,
+          builder: (context, state) => const LoginPage(),
+        ),
+        GoRoute(
+          path: register,
+          builder: (context, state) => const RegisterPage(),
+        ),
+        GoRoute(
+          path: home,
+          builder: (context, state) => const UserShellPage(),
+        ),
+        GoRoute(
+          path: registerVehicle,
+          builder: (context, state) => const VehicleRegistrationPage(),
+        ),
+        GoRoute(
+          path: vehicleDetail,
+          builder: (context, state) => VehicleQrPage(
+            vehicleId: state.pathParameters['id'] ?? '',
+          ),
+        ),
+        GoRoute(
+          path: scan,
+          builder: (context, state) => const OfficerScanPage(),
+        ),
+        GoRoute(
+          path: history,
+          builder: (context, state) => ParkingHistoryPage(
+            onBack: () =>
+                context.canPop() ? context.pop() : context.go(AppRouter.home),
+          ),
+        ),
+        GoRoute(
+          path: admin,
+          builder: (context, state) => const AdminPanelPage(),
+        ),
+      ];
+
   static GoRouter get router => GoRouter(
         initialLocation: splash,
-        routes: <RouteBase>[
-          // Route diisi saat UI layar per fitur digabungkan.
-        ],
-        errorBuilder: (context, state) => throw UnimplementedError(
-          'Route "${state.uri}" belum didefinisikan.',
-        ),
+        routes: buildRoutes(),
       );
 }
+
+/// Provider `GoRouter` yang terintegrasi dengan [authSessionProvider] & [RoleRouteGuard].
+final appRouterProvider = Provider<GoRouter>((ref) {
+  final refreshNotifier = _AuthRefreshNotifier(ref);
+  ref.onDispose(refreshNotifier.dispose);
+
+  final router = GoRouter(
+    initialLocation: AppRouter.splash,
+    refreshListenable: refreshNotifier,
+    routes: AppRouter.buildRoutes(),
+    redirect: (context, state) {
+      final session = ref.read(authSessionProvider);
+      if (session.isLoading) {
+        return state.matchedLocation == AppRouter.splash
+            ? null
+            : AppRouter.splash;
+      }
+      if (!session.isAuthenticated &&
+          state.matchedLocation == AppRouter.splash) {
+        return AppRouter.login;
+      }
+      return RoleRouteGuard.evaluate(
+        location: state.matchedLocation,
+        isAuthenticated: session.isAuthenticated,
+        role: session.role,
+      );
+    },
+  );
+  ref.onDispose(router.dispose);
+  return router;
+});

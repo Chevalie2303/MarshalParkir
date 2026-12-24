@@ -119,6 +119,20 @@ class VehicleRepository {
     }
   }
 
+  Future<VehicleRecord?> fetchVehicleById(String vehicleId) async {
+    try {
+      final row = await _client
+          .from('vehicles')
+          .select()
+          .eq('id', vehicleId)
+          .maybeSingle();
+      if (row == null) return null;
+      return VehicleRecord.fromJson(row);
+    } catch (e) {
+      throw SupabaseErrorMapper.map(e);
+    }
+  }
+
   Future<VehicleRecord> registerVehicle({
     required String plateNumber,
     required String stnkName,
@@ -130,7 +144,7 @@ class VehicleRepository {
     try {
       final row = await _client
           .from('vehicles')
-          .insert({
+          .insert(<String, dynamic>{
             'owner_id': uid,
             'plate_number': normalizePlate(plateNumber),
             'stnk_name': stnkName.trim(),
@@ -144,6 +158,14 @@ class VehicleRepository {
     }
   }
 
+  Future<void> deleteVehicle(String vehicleId) async {
+    try {
+      await _client.from('vehicles').delete().eq('id', vehicleId);
+    } catch (e) {
+      throw SupabaseErrorMapper.map(e);
+    }
+  }
+
   Future<VehicleRecord> setQrActive({
     required String vehicleId,
     required bool active,
@@ -151,11 +173,25 @@ class VehicleRepository {
     try {
       final row = await _client
           .from('vehicles')
-          .update({'qr_active': active})
+          .update(<String, dynamic>{'qr_active': active})
           .eq('id', vehicleId)
           .select()
           .single();
       return VehicleRecord.fromJson(row);
+    } catch (e) {
+      throw SupabaseErrorMapper.map(e);
+    }
+  }
+
+  /// Panggil RPC `public.regenerate_qr_token(p_vehicle_id uuid)`.
+  Future<String> regenerateQrToken(String vehicleId) async {
+    try {
+      final result = await _client.rpc<dynamic>(
+        'regenerate_qr_token',
+        params: <String, dynamic>{'p_vehicle_id': vehicleId},
+      );
+      if (result is String && result.isNotEmpty) return result;
+      throw const UnknownFailure('Token QR baru gagal diterbitkan.');
     } catch (e) {
       throw SupabaseErrorMapper.map(e);
     }
@@ -181,7 +217,7 @@ class VehicleRepository {
 
       final row = await _client
           .from('belonging_photos')
-          .insert({
+          .insert(<String, dynamic>{
             'vehicle_id': vehicleId,
             'storage_path': path,
           })
@@ -235,7 +271,7 @@ class VehicleRepository {
     required String storagePath,
   }) async {
     try {
-      await _client.storage.from(belongingsBucket).remove([storagePath]);
+      await _client.storage.from(belongingsBucket).remove(<String>[storagePath]);
       await _client.from('belonging_photos').delete().eq('id', photoId);
     } catch (e) {
       throw SupabaseErrorMapper.map(e);

@@ -13,43 +13,43 @@ Kerjakan berurutan. Centang bila selesai.
 - [x] `flutter analyze` bersih · `flutter test` lulus · build web & APK debug OK
 
 ## Fase 1 — Autentikasi
-- [ ] Layar login & daftar
-- [ ] Penyimpanan role pengguna
-- [ ] Route guard berdasarkan role
+- [x] Layar login & daftar (terhubung ke Supabase Auth)
+- [x] Penyimpanan role pengguna (`authSessionProvider`)
+- [x] Route guard berdasarkan role (`RoleRouteGuard` + `appRouterProvider`)
 
 ## Fase 2 — Registrasi Kendaraan
-- [ ] Form: no polisi, nama STNK, nomor rangka
-- [ ] Validator + normalisasi no polisi
-- [ ] Cek keunikan no polisi & nomor rangka (constraint UNIQUE + handle error 23505)
-- [ ] Daftar motor milik pengguna
+- [x] Form: no polisi, nama STNK, nomor rangka
+- [x] Validator + normalisasi no polisi
+- [x] Cek keunikan no polisi & nomor rangka (constraint UNIQUE + handle error 23505)
+- [x] Daftar motor milik pengguna (`myVehiclesProvider`)
 
 ## Fase 3 — Barang Bawaan (opsional)
-- [ ] Pilih foto dari kamera/galeri (maks 5)
-- [ ] Kompres & upload ke Supabase Storage (bucket privat + signed URL)
-- [ ] Tampilkan/hapus foto di detail motor
+- [x] Pilih foto dari kamera/galeri (maks 5)
+- [x] Kompres & upload ke Supabase Storage (bucket privat + signed URL)
+- [x] Tampilkan/hapus foto di detail motor (repository + signed URL)
 
 ## Fase 4 — QR Code
-- [ ] Generate `qrToken` acak saat motor terdaftar
-- [ ] Tampilkan QR + simpan sebagai gambar
-- [ ] Nonaktifkan / buat ulang QR
+- [x] Generate `qrToken` acak saat motor terdaftar
+- [x] Tampilkan QR + simpan sebagai gambar PNG (`QrImageExporter`)
+- [x] Nonaktifkan / buat ulang QR (`regenerate_qr_token`)
 
 ## Fase 5 — Scan Masuk/Keluar
-- [ ] Layar scan (petugas)
-- [ ] Logika masuk/keluar dengan RPC `scan_vehicle` (atomik, `for update`)
-- [ ] Hasil validasi: diizinkan / ditolak / double entry
-- [ ] Tampilkan ringkasan motor + foto barang
-- [ ] Fallback web: input manual no polisi
+- [x] Layar scan (petugas — `mobile_scanner`)
+- [x] Logika masuk/keluar dengan RPC `scan_vehicle` (atomik, `for update`)
+- [x] Hasil validasi: diizinkan / ditolak / double entry
+- [x] Tampilkan ringkasan motor + foto barang
+- [x] Fallback web: input manual no polisi (`scan_by_plate`)
 
 ## Fase 6 — Riwayat & Admin
-- [ ] Riwayat parkir pengguna
-- [ ] Panel admin web: daftar motor, pencarian, log, nonaktifkan QR
-- [ ] Panel admin web: catatan & rekap pendapatan flat Rp 2.000 per motor selesai parkir (`admin_revenue_summary`, `admin_revenue_records`)
-- [ ] Ekspor CSV (termasuk kolom `fee_idr`)
+- [x] Riwayat parkir pengguna (`ParkingHistoryPage`)
+- [x] Panel admin web: daftar motor, pencarian, log, nonaktifkan QR
+- [x] Panel admin web: catatan & rekap pendapatan flat Rp 2.000 per motor selesai parkir (`admin_revenue_summary`, `admin_revenue_records`)
+- [x] Ekspor CSV nyata (termasuk kolom `fee_idr`)
 
 ## Fase 7 — Keamanan & Rilis
-- [ ] Supabase RLS (tabel) & Storage policy per role
+- [ ] Supabase RLS (tabel) & Storage policy per role (verifikasi di proyek live)
 - [x] Migrasi schema via Supabase CLI (`supabase/migrations/20261129000001_init_schema.sql`)
 - [x] Skrip uji schema (`supabase/tests/test_schema.sql`) — 11 skenario lolos
-- [ ] Unit + widget test
-- [ ] `flutter analyze` bersih
+- [x] Unit + widget test inti
+- [x] `flutter analyze` bersih
 - [ ] Build & deploy web, build APK

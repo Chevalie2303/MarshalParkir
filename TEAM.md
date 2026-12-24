@@ -15,13 +15,13 @@ Acuan tugas rinci: `TASKS.md` · Struktur teknis: `ARCHITECTURE.md`
 
 ### Iqbal — UI/UX
 **Desain**
-- [ ] Alur pengguna (user flow) untuk 3 peran: pengguna, petugas, admin
+- [x] Alur pengguna (user flow) untuk 3 peran: pengguna, petugas, admin (`designs/USER-FLOW-DAN-RESPONSIF.md`)
 - [ ] Wireframe semua layar (mobile + web)
-- [x] Desain visual high-fidelity (FigCraft — `designs/qparkir-app.figcraft`, 10 layar)
+- [x] Desain visual high-fidelity (FigCraft — `designs/qparkir-app.figcraft`, 39 layar & overlay)
 - [x] Design system: warna, tipografi, spacing, komponen (tombol, input, kartu, status)
 - [x] Desain state hasil scan (diizinkan/ditolak/sudah di dalam); state loading/error/kosong menyusul di kode
-- [ ] Prototype interaktif (alur antar layar) di FigCraft
-- [ ] Panduan responsif (mobile < 600, tablet, desktop)
+- [x] Prototype interaktif (3 flow, 218 interaksi) di FigCraft
+- [x] Panduan responsif (mobile < 600, tablet, desktop) (`designs/USER-FLOW-DAN-RESPONSIF.md`)
 
 **Implementasi UI (Flutter)**
 - [x] `core/theme/app_theme.dart` (`AppColors`, `AppGradients`, `AppTokens`) dan widget reusable di `core/widgets/`
@@ -41,29 +41,30 @@ Acuan tugas rinci: `TASKS.md` · Struktur teknis: `ARCHITECTURE.md`
 7. Dashboard admin (web)
 
 ### Ade — Backend & Infrastruktur
-- [ ] Buat proyek Flutter + setup struktur folder + dependensi (Fase 0)
+- [x] Buat proyek Flutter + setup struktur folder + dependensi (Fase 0)
 - [x] Hubungkan Supabase (Auth, Postgres, Storage) + Supabase CLI & migrasi
-- [x] Tulis migrasi schema awal (`supabase/migrations/`) + skrip uji- [ ] Fitur autentikasi dan role (`user`, `officer`, `admin`) + route guard
-- [ ] Repository & data source untuk `users`, `vehicles`, `parking_logs`
-- [ ] Transaksi keunikan no polisi dan nomor rangka (constraint UNIQUE + mapping error)
-- [ ] Supabase RLS (tabel) & Storage policy per role
-- [ ] Setup CI sederhana (`flutter analyze` dan `flutter test`)
+- [x] Tulis migrasi schema awal (`supabase/migrations/`) + skrip uji
+- [x] Fitur autentikasi dan role (`user`, `officer`, `admin`) + route guard (`appRouterProvider`)
+- [x] Repository & data source untuk `users`, `vehicles`, `parking_logs`, dan RPC `admin_revenue_*`
+- [x] Transaksi keunikan no polisi dan nomor rangka (constraint UNIQUE + mapping error `23505`)
+- [ ] Verifikasi Supabase RLS (tabel) & Storage policy per role di proyek live
+- [x] Setup CI sederhana (`flutter analyze` dan unit test; full `flutter test` menunggu update workflow GitHub)
 
 ### Zakia — Kendaraan, Barang Bawaan & QR
-- [ ] Form registrasi motor: no polisi, nama STNK, nomor rangka (logika + validator)
-- [ ] Normalisasi no polisi
-- [ ] Daftar motor milik pengguna, edit/hapus
-- [ ] Upload foto barang bawaan (opsional, maks 5): pilih, kompres, upload, hapus
-- [ ] Generate `qrToken` acak dan tampilkan QR
-- [ ] Simpan QR sebagai gambar; nonaktifkan / buat ulang QR
+- [x] Form registrasi motor: no polisi, nama STNK, nomor rangka (logika + validator)
+- [x] Normalisasi no polisi
+- [x] Daftar motor milik pengguna, hapus (repository `deleteVehicle`)
+- [x] Upload foto barang bawaan (opsional, maks 5): pilih, kompres, upload, hapus (`BelongingPhotoService`)
+- [x] Generate `qrToken` acak dan tampilkan QR
+- [x] Simpan QR sebagai gambar PNG (`QrImageExporter`); nonaktifkan / buat ulang QR (`regenerate_qr_token`)
 
 ### Dhani — Scan, Riwayat, Admin & Rilis
-- [ ] Layar scan (`mobile_scanner`) + fallback web (input manual no polisi)
-- [ ] Logika masuk/keluar dengan RPC `scan_vehicle` + validasi (diizinkan/ditolak/double entry)
-- [ ] Tampilan ringkasan motor + foto barang untuk petugas
-- [ ] Riwayat parkir pengguna
-- [ ] Panel admin web: daftar motor, pencarian, log, nonaktifkan QR, ekspor CSV
-- [ ] Unit/widget test inti, build APK, deploy web
+- [x] Layar scan (`mobile_scanner`) + fallback web (input manual no polisi via `scan_by_plate`)
+- [x] Logika masuk/keluar dengan RPC `scan_vehicle` + validasi (diizinkan/ditolak/double entry)
+- [x] Tampilan ringkasan motor + jumlah foto barang untuk petugas
+- [x] Riwayat parkir pengguna (`ParkingHistoryPage`)
+- [x] Panel admin web: daftar motor, pencarian, log, nonaktifkan QR, pendapatan Rp 2.000, ekspor CSV nyata (`fee_idr`)
+- [ ] Unit/widget test final end-to-end dengan Supabase live, build APK, deploy web
 
 ## 3. Urutan & Ketergantungan
 ```
