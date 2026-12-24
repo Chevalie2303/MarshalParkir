@@ -14,15 +14,18 @@ class AppUserProfile {
     required this.email,
     required this.phone,
     required this.role,
+    this.createdAt,
   });
 
   factory AppUserProfile.fromJson(Map<String, dynamic> json) {
+    final createdRaw = json['created_at'] as String?;
     return AppUserProfile(
       id: json['id'] as String,
       name: (json['name'] as String?) ?? '',
       email: json['email'] as String?,
       phone: json['phone'] as String?,
       role: UserRole.fromString(json['role'] as String?),
+      createdAt: createdRaw != null ? DateTime.tryParse(createdRaw) : null,
     );
   }
 
@@ -31,6 +34,7 @@ class AppUserProfile {
   final String? email;
   final String? phone;
   final UserRole role;
+  final DateTime? createdAt;
 }
 
 /// Repository Autentikasi & Role (`public.users`).
@@ -70,7 +74,7 @@ class AuthRepository {
       final res = await _client.auth.signUp(
         email: email.trim(),
         password: password,
-        data: {
+        data: <String, dynamic>{
           'name': name.trim(),
           if (phone != null && phone.trim().isNotEmpty) 'phone': phone.trim(),
         },
@@ -115,7 +119,7 @@ class AuthRepository {
     try {
       final row = await _client
           .from('users')
-          .select('id, name, email, phone, role')
+          .select('id, name, email, phone, role, created_at')
           .eq('id', user.id)
           .maybeSingle();
       if (row == null) return null;
@@ -128,6 +132,37 @@ class AuthRepository {
   Future<UserRole?> getCurrentRole() async {
     final profile = await getCurrentProfile();
     return profile?.role;
+  }
+
+  /// Ambil seluruh daftar pengguna (khusus `officer`/`admin` sesuai RLS).
+  Future<List<AppUserProfile>> fetchAllUsers() async {
+    try {
+      final rows = await _client
+          .from('users')
+          .select('id, name, email, phone, role, created_at')
+          .order('created_at', ascending: false);
+      return rows.map(AppUserProfile.fromJson).toList();
+    } catch (e) {
+      throw SupabaseErrorMapper.map(e);
+    }
+  }
+
+  /// Ubah peran pengguna (dilindungi trigger `guard_user_role` — hanya `admin`).
+  Future<AppUserProfile> updateUserRole({
+    required String userId,
+    required UserRole role,
+  }) async {
+    try {
+      final row = await _client
+          .from('users')
+          .update(<String, dynamic>{'role': role.name})
+          .eq('id', userId)
+          .select('id, name, email, phone, role, created_at')
+          .single();
+      return AppUserProfile.fromJson(row);
+    } catch (e) {
+      throw SupabaseErrorMapper.map(e);
+    }
   }
 }
 

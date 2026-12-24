@@ -1,8 +1,7 @@
-import 'dart:io';
-
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app_failure.dart';
+import 'network_exception_check.dart';
 
 /// Memetakan error teknis Supabase (Postgrest, Auth, Storage, Jaringan)
 /// menjadi [AppFailure] berbahasa Indonesia yang aman ditampilkan ke pengguna.
@@ -12,7 +11,7 @@ class SupabaseErrorMapper {
   static AppFailure map(Object error) {
     if (error is AppFailure) return error;
 
-    if (error is SocketException) {
+    if (isNetworkSocketException(error)) {
       return const NetworkFailure();
     }
 
