@@ -67,8 +67,52 @@ class AppButton extends StatelessWidget {
       ],
     );
 
+    final usePrimaryGradient = variant == AppButtonVariant.primary &&
+        !isDark &&
+        effectiveOnPressed != null;
+
     final Widget button = switch (variant) {
-      AppButtonVariant.primary || AppButtonVariant.danger => FilledButton(
+      AppButtonVariant.primary => usePrimaryGradient
+          ? DecoratedBox(
+              decoration: const BoxDecoration(
+                gradient: AppGradients.primaryButton,
+                borderRadius: AppRadius.mdAll,
+                boxShadow: <BoxShadow>[
+                  BoxShadow(
+                    color: Color(0x384F46E5),
+                    blurRadius: 12,
+                    offset: Offset(0, 4),
+                  ),
+                ],
+              ),
+              child: FilledButton(
+                onPressed: effectiveOnPressed,
+                style: style.copyWith(
+                  backgroundColor:
+                      const WidgetStatePropertyAll<Color>(Colors.transparent),
+                  shadowColor:
+                      const WidgetStatePropertyAll<Color>(Colors.transparent),
+                  overlayColor: WidgetStateProperty.resolveWith<Color?>(
+                    (states) {
+                      if (states.contains(WidgetState.pressed)) {
+                        return AppColors.neutral0.withValues(alpha: 0.16);
+                      }
+                      if (states.contains(WidgetState.hovered)) {
+                        return AppColors.neutral0.withValues(alpha: 0.08);
+                      }
+                      return null;
+                    },
+                  ),
+                ),
+                child: content,
+              ),
+            )
+          : FilledButton(
+              onPressed: effectiveOnPressed,
+              style: style,
+              child: content,
+            ),
+      AppButtonVariant.danger => FilledButton(
           onPressed: effectiveOnPressed,
           style: style,
           child: content,

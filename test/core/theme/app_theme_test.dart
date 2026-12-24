@@ -77,5 +77,37 @@ void main() {
       );
       expect(same.success, QParkirColors.light.success);
     });
+
+    test('AppGradients menyimpan gradien persis dari desain FigCraft', () {
+      expect(
+        AppGradients.primaryButton.colors,
+        const <Color>[
+          Color(0xFF1D4ED8),
+          Color(0xFF4F46E5),
+          Color(0xFF6D28D9),
+        ],
+      );
+      expect(
+        AppGradients.heroHeader.colors,
+        const <Color>[
+          Color(0xFF1E3A8A),
+          Color(0xFF1D4ED8),
+          Color(0xFF5B3DF5),
+        ],
+      );
+      expect(
+        AppGradients.loginHero.colors,
+        const <Color>[
+          Color(0xFF0F172A),
+          Color(0xFF1D4ED8),
+          Color(0xFF5B3DF5),
+        ],
+      );
+      expect(AppGradients.resultAllowed.colors.length, 3);
+      expect(AppGradients.resultRejected.colors.length, 3);
+      expect(AppGradients.resultInside.colors.length, 3);
+      expect(AppGradients.scanLaserGlow.colors.length, 3);
+      expect(AppGradients.scanLaserCore.colors.length, 5);
+    });
   });
 }

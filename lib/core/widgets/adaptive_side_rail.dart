@@ -17,6 +17,8 @@ class AdaptiveSideRail extends StatelessWidget {
     this.onCloseDrawer,
     this.roleLabel,
     this.sectionTitle = AppStrings.navSectionMain,
+    this.quickActionHeader,
+    this.quickAction,
     this.footer,
     this.collapsedFooter,
     super.key,
@@ -38,6 +40,8 @@ class AdaptiveSideRail extends StatelessWidget {
   final VoidCallback? onToggleCollapse, onCloseDrawer;
   final String? roleLabel;
   final String sectionTitle;
+  final String? quickActionHeader;
+  final Widget? quickAction;
   final Widget? footer, collapsedFooter;
 
   @override
@@ -90,6 +94,32 @@ class AdaptiveSideRail extends StatelessWidget {
                 ),
               ),
             ),
+            if (showExpanded && quickAction != null) ...<Widget>[
+              if (quickActionHeader != null && quickActionHeader!.isNotEmpty)
+                Padding(
+                  padding: const EdgeInsets.fromLTRB(
+                    AppSpacing.md,
+                    AppSpacing.sm,
+                    AppSpacing.md,
+                    AppSpacing.xs,
+                  ),
+                  child: Text(
+                    quickActionHeader!.toUpperCase(),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontSize: 11,
+                      fontWeight: FontWeight.w700,
+                      letterSpacing: 0.4,
+                      color: _mutedInk,
+                    ),
+                  ),
+                ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 0, 12, AppSpacing.md),
+                child: quickAction!,
+              ),
+            ],
             if (activeFooter != null) ...<Widget>[
               const Divider(color: _borderColor, height: 1, thickness: 1),
               Padding(

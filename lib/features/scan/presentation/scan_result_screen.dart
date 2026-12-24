@@ -7,7 +7,7 @@ import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/widgets.dart';
 import 'scan_view_data.dart';
 
-/// Layar hasil validasi pemindaian gerbang (Diizinkan, Ditolak, Sudah di Dalam).
+/// Layar hasil validasi pemindaian gerbang sesuai `Petugas/Hasil - *` di FigCraft.
 class ScanResultScreen extends StatelessWidget {
   const ScanResultScreen({
     required this.result,
@@ -29,8 +29,8 @@ class ScanResultScreen extends StatelessWidget {
       case ScanOutcome.allowed:
         final isExit = result.actionType == ScanActionType.exit;
         return _OutcomeSpec(
-          gradient: const <Color>[Color(0xFF047857), AppColors.success500],
-          icon: Icons.check_circle_outline,
+          gradient: AppGradients.resultAllowed,
+          icon: Icons.check,
           title: isExit
               ? AppStrings.scanResAllowedExitTitle
               : AppStrings.scanResAllowedEntryTitle,
@@ -44,8 +44,8 @@ class ScanResultScreen extends StatelessWidget {
         );
       case ScanOutcome.rejected:
         return const _OutcomeSpec(
-          gradient: <Color>[Color(0xFF991B1B), AppColors.danger500],
-          icon: Icons.cancel_outlined,
+          gradient: AppGradients.resultRejected,
+          icon: Icons.close,
           title: AppStrings.scanResRejectedTitle,
           subtitle: AppStrings.scanResRejectedSub,
           badgeStatus: QParkirStatus.rejected,
@@ -55,8 +55,8 @@ class ScanResultScreen extends StatelessWidget {
         );
       case ScanOutcome.alreadyInside:
         return const _OutcomeSpec(
-          gradient: <Color>[Color(0xFF92400E), AppColors.warning500],
-          icon: Icons.schedule_outlined,
+          gradient: AppGradients.resultInside,
+          icon: Icons.priority_high,
           title: AppStrings.scanResInsideTitle,
           subtitle: AppStrings.scanResInsideSub,
           badgeStatus: QParkirStatus.alreadyInside,
@@ -76,7 +76,10 @@ class ScanResultScreen extends StatelessWidget {
         children: <Widget>[
           Expanded(
             flex: 2,
-            child: Text(label, style: AppTypography.small.copyWith(color: qp.secondaryText)),
+            child: Text(
+              label,
+              style: AppTypography.small.copyWith(color: qp.secondaryText),
+            ),
           ),
           const SizedBox(width: AppSpacing.sm),
           Expanded(
@@ -95,36 +98,60 @@ class ScanResultScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildHero(_OutcomeSpec spec, {required bool roundedAll}) {
+  Widget _buildHero(
+    _OutcomeSpec spec, {
+    required bool roundedAll,
+    double bottomExtra = 0,
+  }) {
     return DecoratedBox(
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-          colors: spec.gradient,
-        ),
+        gradient: spec.gradient,
         borderRadius: roundedAll
             ? AppRadius.xlAll
             : const BorderRadius.vertical(bottom: Radius.circular(32)),
       ),
       child: Padding(
-        padding: const EdgeInsets.all(AppSpacing.xl),
+        padding: EdgeInsets.fromLTRB(
+          AppSpacing.xl,
+          AppSpacing.xl,
+          AppSpacing.xl,
+          AppSpacing.xl + bottomExtra,
+        ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           mainAxisSize: MainAxisSize.min,
           children: <Widget>[
+            // Emblem 3 cincin konsentris sesuai desain `Petugas/Hasil - *`.
             Container(
-              width: 72,
-              height: 72,
+              width: 112,
+              height: 112,
               decoration: BoxDecoration(
-                color: AppColors.neutral0.withValues(alpha: 0.2),
                 shape: BoxShape.circle,
-                border: Border.all(
-                  color: AppColors.neutral0.withValues(alpha: 0.5),
-                  width: 1.5,
+                color: AppColors.neutral0.withValues(alpha: 0.1),
+              ),
+              alignment: Alignment.center,
+              child: Container(
+                width: 86,
+                height: 86,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: AppColors.neutral0.withValues(alpha: 0.16),
+                ),
+                alignment: Alignment.center,
+                child: Container(
+                  width: 64,
+                  height: 64,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AppColors.neutral0.withValues(alpha: 0.24),
+                    border: Border.all(
+                      color: AppColors.neutral0.withValues(alpha: 0.65),
+                      width: 2,
+                    ),
+                  ),
+                  child: Icon(spec.icon, size: 32, color: AppColors.neutral0),
                 ),
               ),
-              child: Icon(spec.icon, size: 38, color: AppColors.neutral0),
             ),
             const SizedBox(height: AppSpacing.md),
             Text(
@@ -150,10 +177,19 @@ class ScanResultScreen extends StatelessWidget {
       if (result.stnkName != null && result.stnkName!.isNotEmpty)
         MapEntry<String, String>(AppStrings.qrFieldStnkName, result.stnkName!),
       if (result.reasonLabel != null && result.reasonLabel!.isNotEmpty)
-        MapEntry<String, String>(AppStrings.scanResFieldStatus, result.reasonLabel!),
-      MapEntry<String, String>(AppStrings.scanResFieldTime, result.timestampLabel),
+        MapEntry<String, String>(
+          AppStrings.scanResFieldStatus,
+          result.reasonLabel!,
+        ),
+      MapEntry<String, String>(
+        AppStrings.scanResFieldTime,
+        result.timestampLabel,
+      ),
       if (result.durationLabel != null && result.durationLabel!.isNotEmpty)
-        MapEntry<String, String>(AppStrings.scanResFieldDuration, result.durationLabel!),
+        MapEntry<String, String>(
+          AppStrings.scanResFieldDuration,
+          result.durationLabel!,
+        ),
       if (result.outcome == ScanOutcome.allowed)
         MapEntry<String, String>(
           AppStrings.scanResFieldBelongings,
@@ -168,6 +204,7 @@ class ScanResultScreen extends StatelessWidget {
       children: <Widget>[
         AppCard(
           elevated: true,
+          borderRadius: BorderRadius.circular(20),
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: <Widget>[
@@ -177,7 +214,11 @@ class ScanResultScreen extends StatelessWidget {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: <Widget>[
-                        Text(spec.primaryLabel, style: AppTypography.caption.copyWith(color: qp.mutedText)),
+                        Text(
+                          spec.primaryLabel,
+                          style: AppTypography.caption
+                              .copyWith(color: qp.mutedText),
+                        ),
                         const SizedBox(height: 2),
                         Text(
                           result.plateOrToken,
@@ -207,7 +248,10 @@ class ScanResultScreen extends StatelessWidget {
         Text(
           '${result.officerContext.gateLabel} · ${result.officerContext.officerName}',
           textAlign: TextAlign.center,
-          style: AppTypography.caption.copyWith(color: qp.mutedText, fontWeight: FontWeight.w500),
+          style: AppTypography.caption.copyWith(
+            color: qp.mutedText,
+            fontWeight: FontWeight.w500,
+          ),
         ),
         const SizedBox(height: AppSpacing.md),
         _buildActions(),
@@ -258,19 +302,27 @@ class ScanResultScreen extends StatelessWidget {
                   child: Row(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: <Widget>[
-                      Expanded(flex: 5, child: _buildHero(spec, roundedAll: true)),
+                      Expanded(
+                        flex: 5,
+                        child: _buildHero(spec, roundedAll: true),
+                      ),
                       const SizedBox(width: AppSpacing.lg),
-                      Expanded(flex: 6, child: _buildDetails(context, spec)),
+                      Expanded(
+                        flex: 6,
+                        child: _buildDetails(context, spec),
+                      ),
                     ],
                   ),
                 )
-              : Column(
-                  crossAxisAlignment: CrossAxisAlignment.stretch,
+              : Stack(
                   children: <Widget>[
-                    _buildHero(spec, roundedAll: false),
-                    AdaptiveContentContainer(
-                      maxWidth: context.isTablet ? 620 : 600,
-                      child: _buildDetails(context, spec),
+                    _buildHero(spec, roundedAll: false, bottomExtra: 36),
+                    Padding(
+                      padding: const EdgeInsets.only(top: 236),
+                      child: AdaptiveContentContainer(
+                        maxWidth: context.isTablet ? 620 : 600,
+                        child: _buildDetails(context, spec),
+                      ),
                     ),
                   ],
                 ),
@@ -282,12 +334,17 @@ class ScanResultScreen extends StatelessWidget {
 
 class _OutcomeSpec {
   const _OutcomeSpec({
-    required this.gradient, required this.icon, required this.title,
-    required this.subtitle, required this.badgeStatus,
-    required this.calloutTone, required this.calloutMessage,
+    required this.gradient,
+    required this.icon,
+    required this.title,
+    required this.subtitle,
+    required this.badgeStatus,
+    required this.calloutTone,
+    required this.calloutMessage,
     required this.primaryLabel,
   });
-  final List<Color> gradient;
+
+  final LinearGradient gradient;
   final IconData icon;
   final String title, subtitle, calloutMessage, primaryLabel;
   final QParkirStatus badgeStatus;

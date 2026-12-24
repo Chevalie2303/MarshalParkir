@@ -9,12 +9,13 @@ import 'qr_view_data.dart';
 import 'widgets/qr_access_card.dart';
 import 'widgets/qr_dialogs.dart';
 
-/// Layar Kartu Akses QR dan detail kendaraan dengan sensor anti-intip STNK/rangka.
+/// Layar Kartu Akses QR dan detail kendaraan dengan hero gradien & sensor anti-intip.
 class VehicleQrScreen extends StatelessWidget {
   const VehicleQrScreen({
     this.data,
     this.isLoading = false,
     this.isSavingQr = false,
+    this.tokenRefreshed = false,
     this.errorMessage,
     this.onRetry,
     this.onSaveQr,
@@ -27,12 +28,108 @@ class VehicleQrScreen extends StatelessWidget {
   final VehicleQrViewData? data;
   final bool isLoading;
   final bool isSavingQr;
+  final bool tokenRefreshed;
   final String? errorMessage;
   final VoidCallback? onRetry;
   final VoidCallback? onSaveQr;
   final VoidCallback? onOpenHistory;
   final Future<void> Function()? onRegenerateToken;
   final VoidCallback? onBack;
+
+  Widget _buildHeroBar(BuildContext context, VehicleQrViewData vehicle) {
+    return Container(
+      decoration: const BoxDecoration(
+        gradient: AppGradients.heroHeader,
+        borderRadius: BorderRadius.vertical(bottom: Radius.circular(32)),
+      ),
+      child: ClipRRect(
+        borderRadius: const BorderRadius.vertical(bottom: Radius.circular(32)),
+        child: Stack(
+          children: <Widget>[
+            Positioned(
+              top: -40,
+              right: -30,
+              child: IgnorePointer(
+                child: Container(
+                  width: 150,
+                  height: 150,
+                  decoration: BoxDecoration(
+                    shape: BoxShape.circle,
+                    color: AppColors.brandBlueLight.withValues(alpha: 0.18),
+                  ),
+                ),
+              ),
+            ),
+            SafeArea(
+              bottom: false,
+              child: Padding(
+                padding: const EdgeInsets.fromLTRB(
+                  AppSpacing.md,
+                  AppSpacing.sm,
+                  AppSpacing.md,
+                  88,
+                ),
+                child: Row(
+                  children: <Widget>[
+                    if (onBack != null) ...<Widget>[
+                      IconButton(
+                        constraints:
+                            const BoxConstraints(minWidth: 44, minHeight: 44),
+                        tooltip: AppStrings.scanResBackCta,
+                        onPressed: onBack,
+                        style: IconButton.styleFrom(
+                          backgroundColor:
+                              AppColors.neutral0.withValues(alpha: 0.18),
+                          shape: const CircleBorder(),
+                        ),
+                        icon: const Icon(
+                          Icons.arrow_back,
+                          color: AppColors.neutral0,
+                        ),
+                      ),
+                      const SizedBox(width: AppSpacing.sm),
+                    ],
+                    Expanded(
+                      child: Text(
+                        AppStrings.qrScreenTitle,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: AppTypography.subtitle.copyWith(
+                          color: AppColors.neutral0,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: AppSpacing.sm),
+                    Container(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 12,
+                        vertical: 6,
+                      ),
+                      decoration: BoxDecoration(
+                        color: vehicle.qrActive
+                            ? AppColors.success500
+                            : AppColors.danger500,
+                        borderRadius: AppRadius.pillAll,
+                      ),
+                      child: Text(
+                        vehicle.qrActive
+                            ? AppStrings.qrStatusActive
+                            : AppStrings.qrStatusInactive,
+                        style: AppTypography.caption.copyWith(
+                          color: AppColors.neutral0,
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
 
   Widget _buildInfoCard(BuildContext context, VehicleQrViewData vehicle) {
     final qp = context.qpColors;
@@ -151,48 +248,44 @@ class VehicleQrScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildBody(BuildContext context) {
-    if (isLoading) return const AppLoadingView();
-    if (errorMessage != null && errorMessage!.isNotEmpty) {
-      return AppErrorView(message: errorMessage!, onRetry: onRetry);
-    }
-    final vehicle = data;
-    if (vehicle == null) {
-      return const AppEmptyView(
-        title: AppStrings.qrEmptyTitle,
-        subtitle: AppStrings.qrEmptySubtitle,
-        icon: Icons.qr_code_2_outlined,
-      );
-    }
-
-    final qrCard = QrAccessCard(data: vehicle);
+  Widget _buildContent(BuildContext context, VehicleQrViewData vehicle) {
+    final qrCard = QrAccessCard(data: vehicle, tokenRefreshed: tokenRefreshed);
     final infoCard = _buildInfoCard(context, vehicle);
     final actions = _buildActions();
 
-    return SingleChildScrollView(
-      child: context.isDesktop
-          ? AdaptiveContentContainer(
-              maxWidth: 1080,
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: <Widget>[
-                  Expanded(flex: 5, child: qrCard),
-                  const SizedBox(width: AppSpacing.lg),
-                  Expanded(
-                    flex: 6,
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.stretch,
-                      children: <Widget>[
-                        infoCard,
-                        const SizedBox(height: AppSpacing.md),
-                        actions,
-                      ],
-                    ),
-                  ),
-                ],
+    if (context.isDesktop) {
+      return SingleChildScrollView(
+        child: AdaptiveContentContainer(
+          maxWidth: 1080,
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: <Widget>[
+              Expanded(flex: 5, child: qrCard),
+              const SizedBox(width: AppSpacing.lg),
+              Expanded(
+                flex: 6,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: <Widget>[
+                    infoCard,
+                    const SizedBox(height: AppSpacing.md),
+                    actions,
+                  ],
+                ),
               ),
-            )
-          : AdaptiveContentContainer(
+            ],
+          ),
+        ),
+      );
+    }
+
+    return SingleChildScrollView(
+      child: Stack(
+        children: <Widget>[
+          _buildHeroBar(context, vehicle),
+          Padding(
+            padding: const EdgeInsets.only(top: 104),
+            child: AdaptiveContentContainer(
               maxWidth: context.isTablet ? 680 : 600,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -205,17 +298,45 @@ class VehicleQrScreen extends StatelessWidget {
                 ],
               ),
             ),
+          ),
+        ],
+      ),
     );
   }
 
   @override
   Widget build(BuildContext context) {
+    final vehicle = data;
+    final showPlainAppBar = isLoading ||
+        (errorMessage != null && errorMessage!.isNotEmpty) ||
+        vehicle == null ||
+        context.isDesktop;
+
     return Scaffold(
-      appBar: AppBar(
-        leading: onBack == null ? null : BackButton(onPressed: onBack),
-        title: const Text(AppStrings.qrScreenTitle),
-      ),
-      body: SafeArea(child: _buildBody(context)),
+      appBar: showPlainAppBar
+          ? AppBar(
+              leading: onBack == null ? null : BackButton(onPressed: onBack),
+              title: const Text(AppStrings.qrScreenTitle),
+            )
+          : null,
+      body: isLoading
+          ? const SafeArea(child: AppLoadingView())
+          : (errorMessage != null && errorMessage!.isNotEmpty)
+              ? SafeArea(
+                  child: AppErrorView(message: errorMessage!, onRetry: onRetry),
+                )
+              : vehicle == null
+                  ? const SafeArea(
+                      child: AppEmptyView(
+                        title: AppStrings.qrEmptyTitle,
+                        subtitle: AppStrings.qrEmptySubtitle,
+                        icon: Icons.qr_code_2_outlined,
+                      ),
+                    )
+                  : SafeArea(
+                      top: showPlainAppBar,
+                      child: _buildContent(context, vehicle),
+                    ),
     );
   }
 }

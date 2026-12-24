@@ -16,8 +16,11 @@ class AdaptiveScaffold extends StatefulWidget {
     required this.onDestinationSelected,
     required this.body,
     this.title,
+    this.titleWidget,
     this.roleLabel,
     this.sectionTitle = AppStrings.navSectionMain,
+    this.quickActionHeader,
+    this.quickAction,
     this.actions,
     this.floatingActionButton,
     this.sidebarFooter,
@@ -33,8 +36,11 @@ class AdaptiveScaffold extends StatefulWidget {
   final ValueChanged<int> onDestinationSelected;
   final Widget body;
   final String? title;
+  final Widget? titleWidget;
   final String? roleLabel;
   final String sectionTitle;
+  final String? quickActionHeader;
+  final Widget? quickAction;
   final List<Widget>? actions;
   final Widget? floatingActionButton;
   final Widget? sidebarFooter;
@@ -90,7 +96,8 @@ class _AdaptiveScaffoldState extends State<AdaptiveScaffold> {
               onPressed: () => Scaffold.of(scaffoldContext).openDrawer(),
             ),
           ),
-          title: widget.title != null ? Text(widget.title!) : null,
+          title: widget.titleWidget ??
+              (widget.title != null ? Text(widget.title!) : null),
           actions: widget.actions,
         ),
         drawer: Drawer(
@@ -103,6 +110,8 @@ class _AdaptiveScaffoldState extends State<AdaptiveScaffold> {
                 selectedIndex: safeIndex,
                 roleLabel: widget.roleLabel,
                 sectionTitle: widget.sectionTitle,
+                quickActionHeader: widget.quickActionHeader,
+                quickAction: widget.quickAction,
                 footer: widget.sidebarFooter,
                 onCloseDrawer: () => Navigator.of(drawerContext).pop(),
                 onSelected: (index) {
@@ -138,6 +147,7 @@ class _AdaptiveScaffoldState extends State<AdaptiveScaffold> {
   Widget _buildWideShell(BuildContext context, int safeIndex) {
     final collapsed = _effectiveCollapsed(context);
     final showTopBar = widget.showDesktopAppBar ||
+        widget.titleWidget != null ||
         widget.title != null ||
         (widget.actions?.isNotEmpty ?? false);
 
@@ -153,6 +163,8 @@ class _AdaptiveScaffoldState extends State<AdaptiveScaffold> {
               isCollapsed: collapsed,
               roleLabel: widget.roleLabel,
               sectionTitle: widget.sectionTitle,
+              quickActionHeader: widget.quickActionHeader,
+              quickAction: widget.quickAction,
               footer: widget.sidebarFooter,
               collapsedFooter: widget.collapsedSidebarFooter,
               onToggleCollapse: () => _toggleRailCollapse(context),
@@ -166,7 +178,8 @@ class _AdaptiveScaffoldState extends State<AdaptiveScaffold> {
                 if (showTopBar)
                   AppBar(
                     automaticallyImplyLeading: false,
-                    title: widget.title != null ? Text(widget.title!) : null,
+                    title: widget.titleWidget ??
+                        (widget.title != null ? Text(widget.title!) : null),
                     actions: widget.actions,
                   ),
                 Expanded(child: widget.body),

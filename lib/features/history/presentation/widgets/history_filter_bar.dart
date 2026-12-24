@@ -70,12 +70,15 @@ class HistoryFilterBar extends StatelessWidget {
           runSpacing: AppSpacing.sm,
           children: _filters.map((entry) {
             final isSelected = selectedFilter == entry.key;
-            final bg = isSelected ? qp.primarySoft : theme.colorScheme.surface;
+            final bg = isSelected
+                ? (isDark ? AppColors.darkPrimary : AppColors.primary500)
+                : theme.colorScheme.surface;
             final fg = isSelected
-                ? (isDark ? const Color(0xFFDBEAFE) : AppColors.primary500)
+                ? (isDark ? AppColors.neutral900 : AppColors.neutral0)
                 : qp.secondaryText;
-            final border =
-                isSelected ? theme.colorScheme.primary : qp.cardBorder;
+            final border = isSelected
+                ? (isDark ? AppColors.darkPrimary : AppColors.primary500)
+                : qp.cardBorder;
 
             return Semantics(
               button: true,

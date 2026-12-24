@@ -11,6 +11,27 @@ class AppColors {
   static const Color primary200 = Color(0xFFBFDBFE);
   static const Color primary900 = Color(0xFF1E3A8A);
 
+  // FigCraft Accent Tokens (`designs/qparkir-app.figcraft`)
+  static const Color indigo500 = Color(0xFF4F46E5);
+  static const Color violet600 = Color(0xFF6D28D9);
+  static const Color brandViolet = Color(0xFF5B3DF5);
+  static const Color teal600 = Color(0xFF0D9488);
+  static const Color danger600 = Color(0xFFDC2626);
+  static const Color warning400 = Color(0xFFD97706);
+  static const Color flashActive = Color(0xFFFACC15);
+  static const Color liveDot = Color(0xFF22C55E);
+  static const Color violetSoft = Color(0xFFF3E8FF);
+  static const Color indigoSoft = Color(0xFFEEF2FF);
+  static const Color blueSkySoft = Color(0xFFDBEAFE);
+  static const Color blueIce = Color(0xFFE0E7FF);
+  static const Color emerald50 = Color(0xFFECFDF5);
+  static const Color emerald700 = Color(0xFF047857);
+  static const Color danger800 = Color(0xFF991B1B);
+  static const Color warning800 = Color(0xFF92400E);
+  static const Color brandBlueLight = Color(0xFF60A5FA);
+  static const Color brandBlueMid = Color(0xFF3B82F6);
+  static const Color brandBluePale = Color(0xFF93C5FD);
+
   // Semantic Status (Light)
   static const Color success500 = Color(0xFF15803D);
   static const Color successBg = Color(0xFFDCFCE7);
@@ -220,4 +241,99 @@ extension QParkirColorsContext on BuildContext {
             ? QParkirColors.dark
             : QParkirColors.light);
   }
+}
+
+/// Gradien resmi QParkir yang diekstrak dari `designs/qparkir-app.figcraft`.
+class AppGradients {
+  const AppGradients._();
+
+  static const LinearGradient primaryButton = LinearGradient(
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+    stops: <double>[0.0, 0.5, 1.0],
+    colors: <Color>[
+      AppColors.primary500,
+      AppColors.indigo500,
+      AppColors.violet600,
+    ],
+  );
+
+  static const LinearGradient heroHeader = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    stops: <double>[0.0, 0.5, 1.0],
+    colors: <Color>[
+      AppColors.primary900,
+      AppColors.primary500,
+      AppColors.brandViolet,
+    ],
+  );
+
+  static const LinearGradient loginHero = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    stops: <double>[0.0, 0.5, 1.0],
+    colors: <Color>[
+      AppColors.neutral900,
+      AppColors.primary500,
+      AppColors.brandViolet,
+    ],
+  );
+
+  static const LinearGradient resultAllowed = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    stops: <double>[0.0, 0.5, 1.0],
+    colors: <Color>[
+      AppColors.emerald700,
+      AppColors.success500,
+      AppColors.teal600,
+    ],
+  );
+
+  static const LinearGradient resultRejected = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    stops: <double>[0.0, 0.5, 1.0],
+    colors: <Color>[
+      AppColors.danger800,
+      AppColors.danger500,
+      AppColors.danger600,
+    ],
+  );
+
+  static const LinearGradient resultInside = LinearGradient(
+    begin: Alignment.topLeft,
+    end: Alignment.bottomRight,
+    stops: <double>[0.0, 0.5, 1.0],
+    colors: <Color>[
+      AppColors.warning800,
+      AppColors.warning500,
+      AppColors.warning400,
+    ],
+  );
+
+  static const LinearGradient scanLaserGlow = LinearGradient(
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+    stops: <double>[0.0, 0.5, 1.0],
+    colors: <Color>[
+      Color(0x0060A5FA),
+      Color(0x993B82F6),
+      Color(0x0060A5FA),
+    ],
+  );
+
+  static const LinearGradient scanLaserCore = LinearGradient(
+    begin: Alignment.centerLeft,
+    end: Alignment.centerRight,
+    stops: <double>[0.0, 0.25, 0.5, 0.75, 1.0],
+    colors: <Color>[
+      Color(0x0093C5FD),
+      Color(0xFF93C5FD),
+      AppColors.neutral0,
+      Color(0xFF93C5FD),
+      Color(0x0093C5FD),
+    ],
+  );
 }
