@@ -30,8 +30,8 @@ Kerjakan berurutan. Centang bila selesai.
 
 ## Fase 4 — QR Code
 - [x] Generate `qrToken` acak saat motor terdaftar
-- [ ] Tampilkan QR + simpan sebagai gambar
-- [ ] Nonaktifkan / buat ulang QR
+- [x] Tampilkan QR + simpan sebagai gambar
+- [x] Nonaktifkan / buat ulang QR
 
 ## Fase 5 — Scan Masuk/Keluar
 - [ ] Layar scan (petugas)

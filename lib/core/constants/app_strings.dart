@@ -122,4 +122,25 @@ class AppStrings {
   static const String qrErrTokenContainsPersonalData =
       'Token QR tidak aman karena mengandung data pribadi.';
   static const String qrErrNotFound = 'Data QR kendaraan tidak ditemukan.';
+
+  // Aksi QR: simpan gambar, nonaktifkan, buat ulang
+  static const String qrSaveButton = 'Simpan Gambar QR';
+  static const String qrSavingLabel = 'Menyimpan gambar QR...';
+  static const String qrSaveSuccessPrefix = 'Gambar QR tersimpan di: ';
+  static const String qrSaveFailed =
+      'Gagal menyimpan gambar QR. Coba lagi nanti.';
+  static const String qrSaveWebNote =
+      'Penyimpanan file langsung belum tersedia di browser. Gunakan screenshot untuk menyimpan QR.';
+  static const String qrDeactivateButton = 'Nonaktifkan QR';
+  static const String qrActivateButton = 'Aktifkan QR';
+  static const String qrRegenerateButton = 'Buat Ulang QR';
+  static const String qrDeactivateDialogTitle = 'Nonaktifkan QR?';
+  static const String qrDeactivateDialogMessage =
+      'QR yang nonaktif akan ditolak petugas saat masuk maupun keluar sampai Anda mengaktifkannya kembali.';
+  static const String qrDeactivateSuccess = 'QR berhasil dinonaktifkan.';
+  static const String qrActivateSuccess = 'QR berhasil diaktifkan kembali.';
+  static const String qrRegenerateDialogTitle = 'Buat Ulang QR?';
+  static const String qrRegenerateDialogMessage =
+      'Token QR lama akan langsung tidak berlaku dan diganti dengan token acak baru. Lanjutkan?';
+  static const String qrRegenerateSuccess = 'Token QR baru berhasil dibuat.';
 }

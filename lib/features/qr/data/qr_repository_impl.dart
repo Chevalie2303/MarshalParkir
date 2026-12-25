@@ -18,4 +18,29 @@ class QrRepositoryImpl implements QrRepository {
       throw QrErrorMapper.map(error);
     }
   }
+
+  @override
+  Future<VehicleQrInfo> setQrActive({
+    required String vehicleId,
+    required bool active,
+  }) async {
+    try {
+      final row = await _dataSource.updateQrActive(
+        vehicleId: vehicleId,
+        active: active,
+      );
+      return VehicleQrInfo.fromJson(row);
+    } catch (error) {
+      throw QrErrorMapper.map(error);
+    }
+  }
+
+  @override
+  Future<String> regenerateQrToken(String vehicleId) async {
+    try {
+      return await _dataSource.regenerateQrToken(vehicleId);
+    } catch (error) {
+      throw QrErrorMapper.map(error);
+    }
+  }
 }

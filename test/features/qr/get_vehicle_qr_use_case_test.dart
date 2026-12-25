@@ -12,6 +12,19 @@ class _FakeQrRepository implements QrRepository {
 
   @override
   Future<VehicleQrInfo> getVehicleQr(String vehicleId) async => info;
+
+  @override
+  Future<VehicleQrInfo> setQrActive({
+    required String vehicleId,
+    required bool active,
+  }) async {
+    throw UnimplementedError();
+  }
+
+  @override
+  Future<String> regenerateQrToken(String vehicleId) async {
+    throw UnimplementedError();
+  }
 }
 
 void main() {
