@@ -107,4 +107,19 @@ class AppStrings {
   static const String belongingErrNotFound = 'Foto tidak ditemukan.';
   static const String belongingErrPickFailed =
       'Gagal memilih foto. Pastikan izin kamera/galeri aktif.';
+
+  // QR Code (tampil & token acak)
+  static const String qrScreenTitle = 'QR Parkir';
+  static const String qrSubtitle =
+      'Tunjukkan QR ini kepada petugas saat masuk atau keluar area parkir.';
+  static const String qrPrivacyNote =
+      'QR hanya berisi token acak dan tidak memuat nama, nomor polisi, atau nomor rangka.';
+  static const String qrSemanticsLabel = 'Kode QR akses parkir kendaraan';
+  static const String qrInactiveBanner =
+      'QR ini sedang nonaktif dan tidak dapat digunakan untuk masuk atau keluar.';
+  static const String qrErrInvalidToken =
+      'Token QR tidak valid. Silakan buat ulang QR.';
+  static const String qrErrTokenContainsPersonalData =
+      'Token QR tidak aman karena mengandung data pribadi.';
+  static const String qrErrNotFound = 'Data QR kendaraan tidak ditemukan.';
 }

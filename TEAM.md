@@ -51,7 +51,7 @@ Acuan tugas rinci: `TASKS.md` · Struktur teknis: `ARCHITECTURE.md`
 - [x] Normalisasi no polisi
 - [x] Daftar motor milik pengguna, edit/hapus
 - [x] Upload foto barang bawaan (opsional, maks 5): pilih, kompres, upload, hapus
-- [ ] Generate `qrToken` acak dan tampilkan QR
+- [x] Generate `qrToken` acak dan tampilkan QR
 - [ ] Simpan QR sebagai gambar; nonaktifkan / buat ulang QR
 
 ### Dhani — Scan, Riwayat, Admin & Rilis

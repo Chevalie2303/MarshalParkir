@@ -29,7 +29,7 @@ Kerjakan berurutan. Centang bila selesai.
 - [x] Tampilkan/hapus foto di detail motor
 
 ## Fase 4 — QR Code
-- [ ] Generate `qrToken` acak saat motor terdaftar
+- [x] Generate `qrToken` acak saat motor terdaftar
 - [ ] Tampilkan QR + simpan sebagai gambar
 - [ ] Nonaktifkan / buat ulang QR
 
