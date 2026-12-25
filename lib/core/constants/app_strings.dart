@@ -73,4 +73,38 @@ class AppStrings {
       'Menghapus motor ini juga akan menghapus foto barang bawaan dan riwayat parkir terkait. Tindakan ini tidak bisa dibatalkan.';
   static const String vehicleDeleteConfirmButton = 'Hapus';
   static const String vehicleDeleteSuccess = 'Motor berhasil dihapus.';
+
+  // Foto barang bawaan (opsional, maks 5)
+  static const String belongingSectionTitle = 'Foto Barang Bawaan (Opsional)';
+  static const String belongingSectionSubtitle =
+      'Tambahkan hingga 5 foto barang seperti helm, jaket, atau tas. Boleh dikosongkan.';
+  static const String belongingScreenTitlePrefix = 'Barang Bawaan — ';
+  static const String belongingCountSuffix = ' foto';
+  static const String belongingEmptyMessage =
+      'Belum ada foto barang bawaan. Anda tetap bisa parkir tanpa foto.';
+  static const String belongingCameraButton = 'Kamera';
+  static const String belongingGalleryButton = 'Galeri';
+  static const String belongingUploadingLabel = 'Mengompres & mengunggah...';
+  static const String belongingUploadSuccess = 'Foto barang berhasil diunggah.';
+  static const String belongingDeleteSuccess = 'Foto barang berhasil dihapus.';
+  static const String belongingDeleteTooltip = 'Hapus foto';
+  static const String belongingDeleteDialogTitle = 'Hapus Foto?';
+  static const String belongingDeleteDialogMessage =
+      'Foto barang bawaan ini akan dihapus permanen dari penyimpanan.';
+  static const String belongingMaxReachedNote =
+      'Batas maksimal 5 foto sudah tercapai.';
+  static const String belongingImageLoadError = 'Gagal memuat foto.';
+  static const String belongingWebCameraFallback =
+      'Di browser tanpa kamera, gunakan tombol Galeri untuk memilih foto.';
+  static const String belongingErrMaxPhotos =
+      'Batas maksimal 5 foto barang bawaan per motor sudah tercapai.';
+  static const String belongingErrEmptyFile =
+      'File foto kosong atau tidak dapat dibaca.';
+  static const String belongingErrFileTooLarge =
+      'Ukuran foto melebihi batas maksimal 2 MB.';
+  static const String belongingErrDuplicatePath =
+      'Foto dengan nama yang sama sudah ada. Coba unggah ulang.';
+  static const String belongingErrNotFound = 'Foto tidak ditemukan.';
+  static const String belongingErrPickFailed =
+      'Gagal memilih foto. Pastikan izin kamera/galeri aktif.';
 }

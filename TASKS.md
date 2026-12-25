@@ -24,9 +24,9 @@ Kerjakan berurutan. Centang bila selesai.
 - [x] Daftar motor milik pengguna
 
 ## Fase 3 — Barang Bawaan (opsional)
-- [ ] Pilih foto dari kamera/galeri (maks 5)
-- [ ] Kompres & upload ke Supabase Storage (bucket privat + signed URL)
-- [ ] Tampilkan/hapus foto di detail motor
+- [x] Pilih foto dari kamera/galeri (maks 5)
+- [x] Kompres & upload ke Supabase Storage (bucket privat + signed URL)
+- [x] Tampilkan/hapus foto di detail motor
 
 ## Fase 4 — QR Code
 - [ ] Generate `qrToken` acak saat motor terdaftar
