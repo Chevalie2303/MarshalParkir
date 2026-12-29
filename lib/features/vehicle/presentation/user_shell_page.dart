@@ -25,7 +25,11 @@ class _UserShellPageState extends ConsumerState<UserShellPage> {
   Widget build(BuildContext context) {
     final vehicles = ref.watch(myVehiclesProvider).asData?.value ?? const [];
     final Widget qrTab = vehicles.isNotEmpty
-        ? VehicleQrPage(vehicleId: vehicles.first.id, showBackButton: false)
+        ? VehicleQrPage(
+            key: ValueKey<String>(vehicles.first.id),
+            vehicleId: vehicles.first.id,
+            showBackButton: false,
+          )
         : const VehicleQrScreen();
 
     final pages = <Widget>[

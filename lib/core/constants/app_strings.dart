@@ -507,4 +507,44 @@ class AppStrings {
   static const String adminModalSaveOfficer = 'Simpan Petugas';
   static const String adminModalCsvReadyTitle = 'Laporan CSV Siap Diunduh';
   static const String adminModalCsvDone = 'Selesai';
+
+  // Vehicle management (edit & delete)
+  static const String vehicleEditTitle = 'Edit Data Motor';
+  static const String vehicleEditButton = 'Edit Motor';
+  static const String vehicleEditSaveCta = 'Simpan Perubahan';
+  static const String vehicleEditSuccessMessage =
+      'Data motor berhasil diperbarui.';
+  static const String vehicleDeleteButton = 'Hapus Motor';
+  static const String vehicleDeleteDialogTitle = 'Hapus Data Motor?';
+  static const String vehicleDeleteDialogMessage =
+      'Motor, kartu QR, dan foto barang bawaannya akan dihapus permanen. Tindakan ini tidak dapat dibatalkan.';
+  static const String vehicleDeleteConfirmCta = 'Ya, Hapus Motor';
+  static const String vehicleDeleteSuccessMessage = 'Motor berhasil dihapus.';
+
+  // Owner QR active toggle & manage section
+  static const String qrManageSectionTitle = 'Kelola Kendaraan & QR';
+  static const String qrDeactivateButton = 'Nonaktifkan QR';
+  static const String qrActivateButton = 'Aktifkan Kembali QR';
+  static const String qrDeactivateDialogTitle = 'Nonaktifkan Kartu QR?';
+  static const String qrDeactivateDialogMessage =
+      'Saat nonaktif, pemindaian QR ini di seluruh gerbang akan otomatis ditolak sampai Anda mengaktifkannya kembali.';
+  static const String qrActivateDialogTitle = 'Aktifkan Kembali Kartu QR?';
+  static const String qrActivateDialogMessage =
+      'Kartu QR akan aktif kembali dan dapat dipindai untuk masuk/keluar parkir.';
+  static const String qrDeactivateConfirmCta = 'Ya, Nonaktifkan';
+  static const String qrActivateConfirmCta = 'Ya, Aktifkan';
+
+  // Belonging photos gallery on detail screen
+  static const String belongingsCardTitle = 'Foto Barang Bawaan';
+  static const String belongingsCardSubtitle =
+      'Opsional · Bucket privat dengan Signed URL';
+  static const String belongingsEmptyHint =
+      'Belum ada foto barang bawaan. Tambahkan hingga 5 foto helm, tas, atau jaket sebagai bukti tambahan.';
+  static const String belongingsAddGalleryCta = 'Galeri';
+  static const String belongingsAddCameraCta = 'Kamera';
+  static const String belongingsDeleteDialogTitle = 'Hapus Foto Barang?';
+  static const String belongingsDeleteDialogMessage =
+      'Foto ini akan dihapus dari penyimpanan privat QParkir.';
+  static const String belongingsDeleteConfirmCta = 'Hapus Foto';
+  static const String belongingsImageError = 'Foto gagal dimuat';
 }

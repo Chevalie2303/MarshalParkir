@@ -158,8 +158,48 @@ class VehicleRepository {
     }
   }
 
+  Future<VehicleRecord> updateVehicle({
+    required String vehicleId,
+    required String plateNumber,
+    required String stnkName,
+    required String chassisNumber,
+  }) async {
+    try {
+      final row = await _client
+          .from('vehicles')
+          .update(<String, dynamic>{
+            'plate_number': normalizePlate(plateNumber),
+            'stnk_name': stnkName.trim(),
+            'chassis_number': normalizeChassis(chassisNumber),
+          })
+          .eq('id', vehicleId)
+          .select()
+          .single();
+      return VehicleRecord.fromJson(row);
+    } catch (e) {
+      throw SupabaseErrorMapper.map(e);
+    }
+  }
+
   Future<void> deleteVehicle(String vehicleId) async {
     try {
+      try {
+        final photoRows = await _client
+            .from('belonging_photos')
+            .select('storage_path')
+            .eq('vehicle_id', vehicleId);
+        final paths = photoRows
+            .map((row) => row['storage_path'])
+            .whereType<String>()
+            .where((path) => path.isNotEmpty)
+            .toList();
+        if (paths.isNotEmpty) {
+          await _client.storage.from(belongingsBucket).remove(paths);
+        }
+      } catch (_) {
+        // Pembersihan objek storage bersifat best-effort agar penghapusan motor tetap berjalan.
+      }
+
       await _client.from('vehicles').delete().eq('id', vehicleId);
     } catch (e) {
       throw SupabaseErrorMapper.map(e);
