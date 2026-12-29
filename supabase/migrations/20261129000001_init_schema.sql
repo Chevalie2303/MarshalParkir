@@ -398,7 +398,7 @@ create or replace function public.regenerate_qr_token(p_vehicle_id uuid)
 returns text
 language plpgsql
 security definer
-set search_path = public
+set search_path = public, extensions
 as $$
 declare
   v_role   text;
@@ -603,9 +603,10 @@ create policy belongings_obj_delete on storage.objects
 -- 6. HAK EKSEKUSI
 -- =============================================================================
 
-revoke all on function public.scan_vehicle(text)          from anon;
-revoke all on function public.scan_by_plate(text)         from anon;
-revoke all on function public.regenerate_qr_token(uuid)   from anon;
+revoke all on function public.scan_vehicle(text)          from public, anon;
+revoke all on function public.scan_by_plate(text)         from public, anon;
+revoke all on function public.regenerate_qr_token(uuid)   from public, anon;
+revoke all on function public.current_user_role()         from public, anon;
 
 grant execute on function public.scan_vehicle(text)        to authenticated;
 grant execute on function public.scan_by_plate(text)       to authenticated;

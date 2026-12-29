@@ -196,8 +196,8 @@ comment on function public.admin_revenue_records(integer, integer) is
 -- -----------------------------------------------------------------------------
 -- 5. Hak Eksekusi
 -- -----------------------------------------------------------------------------
-revoke all on function public.admin_revenue_summary()                  from anon;
-revoke all on function public.admin_revenue_records(integer, integer)  from anon;
+revoke all on function public.admin_revenue_summary()                  from public, anon;
+revoke all on function public.admin_revenue_records(integer, integer)  from public, anon;
 
 grant execute on function public.admin_revenue_summary()                 to authenticated;
 grant execute on function public.admin_revenue_records(integer, integer) to authenticated;
