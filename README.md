@@ -2,7 +2,7 @@
 
 **Sistem Parkir Motor Berbasis QR** — Flutter (Android · iOS · Web) + Supabase.
 
-> Status: **Fase 0 — Setup selesai.** Belum ada fitur aplikasi, hanya fondasi.
+> Status: **MVP lengkap & terhubung ke Supabase live** · Web live: https://chevalie2303.github.io/MarshalParkir/
 
 ---
 
@@ -112,7 +112,7 @@ supabase db push                 # terapkan schema ke Supabase
 - [x] Proyek Flutter dibuat (android, ios, web) — org `id.qparkir`
 - [x] Struktur folder feature-first
 - [x] Dependensi terpasang (riverpod, go_router, freezed, qr_flutter, mobile_scanner, image_picker, flutter_image_compress, supabase_flutter, material_ui)
-- [x] `flutter analyze` bersih · `flutter test` 6 lulus
+- [x] `flutter analyze` bersih · `flutter test` 86 lulus · 32/32 uji E2E live Supabase lulus
 - [x] Build web & APK debug berhasil
 - [x] Tema dasar + helper layout responsif
 - [x] Normalisasi/validator no polisi & nomor rangka
@@ -121,14 +121,14 @@ supabase db push                 # terapkan schema ke Supabase
 - [x] **Migrasi schema database** — tabel, RLS, RPC `scan_vehicle` (`supabase/migrations/`)
 - [x] Skrip uji schema — 11 skenario, lolos di Postgres 16 lokal
 - [x] ⭐ **TERSAMBUNG ke proyek Supabase** — 4 tabel, Auth, RPC aktif & terverifikasi
-- [ ] Buat bucket Storage `belongings` (manual, lihat bawah)
-- [ ] **Berikutnya:** Fase 1 — Autentikasi (login, daftar, route guard)
+- [x] Bucket Storage `belongings` aktif & privat (policy terverifikasi)
+- [x] Fitur inti Fase 1–6 selesai · **Berikutnya:** rebuild APK Android final & usability test
 
 ---
 
 ## ✅ Status Koneksi Supabase
 
-Proyek: `https://paecbumljlkqijubvbjz.supabase.co`
+Proyek: `https://smipoduocjjfyetyprdl.supabase.co`
 
 | Pemeriksaan | Status |
 |---|---|
@@ -137,9 +137,10 @@ Proyek: `https://paecbumljlkqijubvbjz.supabase.co`
 | Tabel `vehicles` | ✅ terpasang & RLS aktif |
 | Tabel `belonging_photos` | ✅ terpasang & RLS aktif |
 | Tabel `parking_logs` | ✅ terpasang & RLS aktif |
-| RPC `scan_vehicle` | ✅ menolak tanpa sesi (`forbidden`) |
-| RPC `scan_by_plate` | ✅ menolak token asing (`not_found`) |
-| Bucket Storage `belongings` | ⏳ belum dibuat |
+| RPC `scan_vehicle` | ✅ menolak anon (HTTP 401) & non-petugas (`forbidden`) |
+| RPC `scan_by_plate` | ✅ menolak anon (HTTP 401) & plat tidak ditemukan (`not_found`) |
+| RPC `admin_revenue_summary` & `admin_revenue_records` | ✅ khusus `admin` (anon 401, user/officer 403) |
+| Bucket Storage `belongings` | ✅ aktif & privat (maks 2 MB, signed URL terverifikasi) |
 
 Cek ulang kapan saja:
 
@@ -208,7 +209,7 @@ update public.users set role = 'admin' where email = 'emailmu@contoh.com';
 | Tabel | `users`, `vehicles`, `belonging_photos`, `parking_logs` |
 | Constraint | `UNIQUE` plat, nomor rangka, QR token · CHECK role & tipe log |
 | Trigger | Profil otomatis, normalisasi plat/rangka, batas 5 foto, proteksi role |
-| Fungsi | `scan_vehicle`, `scan_by_plate`, `regenerate_qr_token`, `current_user_role` |
+| Fungsi | `scan_vehicle`, `scan_by_plate`, `regenerate_qr_token`, `current_user_role`, `admin_revenue_summary`, `admin_revenue_records` |
 | RLS | Policy per peran untuk semua tabel |
 | Storage | Bucket privat `belongings` (maks 2 MB, jpg/png/webp) + policy |
 
