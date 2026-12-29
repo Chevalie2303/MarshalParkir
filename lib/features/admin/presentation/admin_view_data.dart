@@ -81,10 +81,12 @@ class AdminBelongingAttachment {
   const AdminBelongingAttachment({
     required this.label,
     required this.sizeNote,
+    this.signedUrl,
   });
 
   final String label;
   final String sizeNote;
+  final String? signedUrl;
 }
 
 /// Satu baris pada tabel `Admin/Data Motor`.
@@ -297,6 +299,7 @@ class AdminCsvPeriodOption {
     required this.anomalyCount,
     required this.estimatedSizeLabel,
     required this.previewCsv,
+    this.fullCsv,
   });
 
   final String id;
@@ -308,6 +311,10 @@ class AdminCsvPeriodOption {
   final int anomalyCount;
   final String estimatedSizeLabel;
   final String previewCsv;
+  final String? fullCsv;
+
+  /// Isi CSV lengkap untuk diunduh (fallback ke `previewCsv` bila tidak disetel).
+  String get exportCsv => fullCsv ?? previewCsv;
 }
 
 /// Payload data lengkap seluruh layar `Panel Admin Web`.

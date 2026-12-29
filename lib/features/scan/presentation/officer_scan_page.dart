@@ -90,6 +90,7 @@ class _OfficerScanPageState extends ConsumerState<OfficerScanPage> {
         final isExit = typeStr == 'out';
         final vehicleId = response['vehicle_id'] as String?;
         String? belongingSummary;
+        List<String> belongingPhotoUrls = const <String>[];
         if (vehicleId != null && vehicleId.isNotEmpty) {
           try {
             final photos = await ref
@@ -97,9 +98,15 @@ class _OfficerScanPageState extends ConsumerState<OfficerScanPage> {
                 .fetchBelongingPhotos(vehicleId);
             if (photos.isNotEmpty) {
               belongingSummary = '${photos.length} foto barang terdaftar';
+              belongingPhotoUrls = photos
+                  .map((p) => p.signedUrl)
+                  .whereType<String>()
+                  .where((url) => url.isNotEmpty)
+                  .toList();
             }
           } catch (_) {
             belongingSummary = null;
+            belongingPhotoUrls = const <String>[];
           }
         }
         ref.invalidate(parkingLogsProvider);
@@ -112,6 +119,7 @@ class _OfficerScanPageState extends ConsumerState<OfficerScanPage> {
             stnkName: response['name'] as String?,
             timestampLabel: _nowLabel(),
             belongingSummary: belongingSummary,
+            belongingPhotoUrls: belongingPhotoUrls,
             officerContext: officer,
           );
         });

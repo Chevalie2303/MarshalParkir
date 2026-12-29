@@ -547,4 +547,17 @@ class AppStrings {
       'Foto ini akan dihapus dari penyimpanan privat QParkir.';
   static const String belongingsDeleteConfirmCta = 'Hapus Foto';
   static const String belongingsImageError = 'Foto gagal dimuat';
+
+  // End-to-end flow audit strings
+  static const String adminSwitchToScan = 'Mode Scan Petugas';
+  static const String adminSwitchToHome = 'Tampilan Pemilik Motor';
+  static const String authSignUpVerifyTitle = 'Verifikasi Email Diperlukan';
+  static const String authSignUpVerifyMessage =
+      'Akun berhasil dibuat. Periksa kotak masuk email Anda untuk verifikasi sebelum masuk ke QParkir.';
+  static const String authSignUpVerifyCta = 'Ke Halaman Masuk';
+  static const String authErrPhoneLoginUnsupported =
+      'Masuk dengan nomor HP belum diaktifkan di server ini. Gunakan alamat email terdaftar Anda.';
+  static const String vehicleRegPickSourceTitle = 'Pilih Sumber Foto';
+  static const String vehicleRegPartialPhotoWarning =
+      'Motor berhasil terdaftar, namun sebagian foto barang gagal diunggah. Anda dapat menambahkannya lewat Detail Motor.';
 }

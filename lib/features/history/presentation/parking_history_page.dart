@@ -9,6 +9,8 @@ import 'history_screens.dart';
 
 /// Provider log parkir terbaru sesuai RLS role pengguna aktif.
 final parkingLogsProvider = FutureProvider<List<ParkingLogRecord>>((ref) {
+  final uid = ref.watch(authSessionProvider.select((s) => s.profile?.id));
+  if (uid == null) return const <ParkingLogRecord>[];
   return ref.watch(parkingLogRepositoryProvider).fetchLogs(limit: 200);
 });
 

@@ -2,9 +2,21 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../../../core/config/supabase_service.dart';
+import '../../../core/constants/app_strings.dart';
 import '../../../core/constants/user_role.dart';
 import '../../../core/errors/app_failure.dart';
 import '../../../core/errors/supabase_error_mapper.dart';
+
+/// Hasil pendaftaran akun baru (`requiresEmailConfirmation` saat Supabase memblokir sesi awal).
+class SignUpResult {
+  const SignUpResult({
+    this.profile,
+    required this.requiresEmailConfirmation,
+  });
+
+  final AppUserProfile? profile;
+  final bool requiresEmailConfirmation;
+}
 
 /// Profil pengguna dari tabel `public.users`.
 class AppUserProfile {
@@ -51,9 +63,13 @@ class AuthRepository {
     required String email,
     required String password,
   }) async {
+    final trimmed = email.trim();
+    if (!trimmed.contains('@')) {
+      throw const ValidationFailure(AppStrings.authErrPhoneLoginUnsupported);
+    }
     try {
       await _client.auth.signInWithPassword(
-        email: email.trim(),
+        email: trimmed,
         password: password,
       );
       final profile = await getCurrentProfile();
@@ -64,34 +80,54 @@ class AuthRepository {
     }
   }
 
-  Future<AppUserProfile> signUp({
+  Future<SignUpResult> signUp({
     required String name,
     required String email,
     required String password,
     String? phone,
   }) async {
+    final cleanPhone = phone?.trim();
     try {
       final res = await _client.auth.signUp(
         email: email.trim(),
         password: password,
         data: <String, dynamic>{
           'name': name.trim(),
-          if (phone != null && phone.trim().isNotEmpty) 'phone': phone.trim(),
+          if (cleanPhone != null && cleanPhone.isNotEmpty) 'phone': cleanPhone,
         },
       );
       final user = res.user;
       if (user == null) {
         throw const ValidationFailure('Pendaftaran gagal. Silakan coba lagi.');
       }
+      if (res.session == null) {
+        return const SignUpResult(requiresEmailConfirmation: true);
+      }
+      if (cleanPhone != null && cleanPhone.isNotEmpty) {
+        try {
+          await _client
+              .from('users')
+              .update(<String, dynamic>{'phone': cleanPhone})
+              .eq('id', user.id);
+        } catch (_) {
+          // Best-effort agar pendaftaran tetap sukses bila kolom dikelola trigger server.
+        }
+      }
       final profile = await getCurrentProfile();
-      return profile ??
+      final resolvedProfile = profile ??
           AppUserProfile(
             id: user.id,
             name: name.trim(),
             email: email.trim(),
-            phone: phone?.trim(),
+            phone: (cleanPhone != null && cleanPhone.isNotEmpty)
+                ? cleanPhone
+                : null,
             role: UserRole.user,
           );
+      return SignUpResult(
+        profile: resolvedProfile,
+        requiresEmailConfirmation: false,
+      );
     } catch (e) {
       throw SupabaseErrorMapper.map(e);
     }

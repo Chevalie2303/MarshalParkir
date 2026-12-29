@@ -239,6 +239,36 @@ class ScanResultScreen extends StatelessWidget {
                 _buildDetailRow(context, rows[i].key, rows[i].value),
                 if (i < rows.length - 1) const Divider(),
               ],
+              if (result.outcome == ScanOutcome.allowed &&
+                  result.belongingPhotoUrls.isNotEmpty) ...<Widget>[
+                const SizedBox(height: AppSpacing.sm),
+                Wrap(
+                  spacing: AppSpacing.sm,
+                  runSpacing: AppSpacing.sm,
+                  children: result.belongingPhotoUrls
+                      .map(
+                        (url) => ClipRRect(
+                          borderRadius: AppRadius.mdAll,
+                          child: SizedBox(
+                            width: 72,
+                            height: 72,
+                            child: Image.network(
+                              url,
+                              fit: BoxFit.cover,
+                              errorBuilder: (_, _, _) => ColoredBox(
+                                color: qp.subtleSurface,
+                                child: Icon(
+                                  Icons.broken_image_outlined,
+                                  color: qp.mutedText,
+                                ),
+                              ),
+                            ),
+                          ),
+                        ),
+                      )
+                      .toList(),
+                ),
+              ],
             ],
           ),
         ),
