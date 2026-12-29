@@ -6,8 +6,10 @@ import '../../../core/theme/app_tokens.dart';
 import '../../../core/utils/responsive.dart';
 import '../../../core/widgets/widgets.dart';
 import 'qr_view_data.dart';
+import 'widgets/belonging_photos_card.dart';
 import 'widgets/qr_access_card.dart';
 import 'widgets/qr_dialogs.dart';
+import 'widgets/vehicle_manage_dialogs.dart';
 
 /// Layar Kartu Akses QR dan detail kendaraan dengan hero gradien & sensor anti-intip.
 class VehicleQrScreen extends StatelessWidget {
@@ -15,12 +17,18 @@ class VehicleQrScreen extends StatelessWidget {
     this.data,
     this.isLoading = false,
     this.isSavingQr = false,
+    this.isManagingPhotos = false,
     this.tokenRefreshed = false,
     this.errorMessage,
     this.onRetry,
     this.onSaveQr,
     this.onOpenHistory,
     this.onRegenerateToken,
+    this.onToggleQrActive,
+    this.onEditVehicle,
+    this.onDeleteVehicle,
+    this.onAddBelongingPhoto,
+    this.onDeleteBelongingPhoto,
     this.onBack,
     super.key,
   });
@@ -28,12 +36,20 @@ class VehicleQrScreen extends StatelessWidget {
   final VehicleQrViewData? data;
   final bool isLoading;
   final bool isSavingQr;
+  final bool isManagingPhotos;
   final bool tokenRefreshed;
   final String? errorMessage;
   final VoidCallback? onRetry;
   final VoidCallback? onSaveQr;
   final VoidCallback? onOpenHistory;
   final Future<void> Function()? onRegenerateToken;
+  final Future<void> Function(bool active)? onToggleQrActive;
+  final VehicleEditSubmit? onEditVehicle;
+  final Future<void> Function()? onDeleteVehicle;
+  final Future<void> Function(BelongingPhotoPickSource source)?
+      onAddBelongingPhoto;
+  final Future<void> Function(BelongingPhotoViewItem photo)?
+      onDeleteBelongingPhoto;
   final VoidCallback? onBack;
 
   Widget _buildHeroBar(BuildContext context, VehicleQrViewData vehicle) {
@@ -153,8 +169,10 @@ class VehicleQrScreen extends StatelessWidget {
         ),
     ];
 
-    final hasFooter =
-        vehicle.belongingLabels.isNotEmpty || onRegenerateToken != null;
+    final showLegacyBelongingLabels = vehicle.belongingLabels.isNotEmpty &&
+        vehicle.belongingPhotos.isEmpty &&
+        onAddBelongingPhoto == null;
+    final hasFooter = showLegacyBelongingLabels || onRegenerateToken != null;
 
     return SensitiveInfoCard(
       title: AppStrings.qrVerifiedInfoTitle,
@@ -165,7 +183,7 @@ class VehicleQrScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.stretch,
               mainAxisSize: MainAxisSize.min,
               children: <Widget>[
-                if (vehicle.belongingLabels.isNotEmpty) ...<Widget>[
+                if (showLegacyBelongingLabels) ...<Widget>[
                   Text(
                     AppStrings.qrFieldBelongings,
                     style: AppTypography.caption.copyWith(color: qp.mutedText),
@@ -198,7 +216,7 @@ class VehicleQrScreen extends StatelessWidget {
                   ),
                 ],
                 if (onRegenerateToken != null) ...<Widget>[
-                  if (vehicle.belongingLabels.isNotEmpty)
+                  if (showLegacyBelongingLabels)
                     const SizedBox(height: AppSpacing.sm),
                   Align(
                     alignment: Alignment.centerLeft,
@@ -221,6 +239,95 @@ class VehicleQrScreen extends StatelessWidget {
               ],
             )
           : null,
+    );
+  }
+
+  Widget? _buildBelongingsSection(VehicleQrViewData vehicle) {
+    if (vehicle.belongingPhotos.isEmpty && onAddBelongingPhoto == null) {
+      return null;
+    }
+    return BelongingPhotosCard(
+      photos: vehicle.belongingPhotos,
+      isBusy: isManagingPhotos,
+      onAddPhoto: onAddBelongingPhoto,
+      onDeletePhoto: onDeleteBelongingPhoto,
+    );
+  }
+
+  Widget? _buildManageCard(BuildContext context, VehicleQrViewData vehicle) {
+    if (onEditVehicle == null &&
+        onToggleQrActive == null &&
+        onDeleteVehicle == null) {
+      return null;
+    }
+    final theme = Theme.of(context);
+    final qp = context.qpColors;
+
+    return AppCard(
+      padding: const EdgeInsets.all(AppSpacing.lg),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: <Widget>[
+          Text(
+            AppStrings.qrManageSectionTitle,
+            style: AppTypography.subtitle.copyWith(
+              color: theme.colorScheme.onSurface,
+            ),
+          ),
+          const SizedBox(height: AppSpacing.md),
+          Wrap(
+            spacing: AppSpacing.sm,
+            runSpacing: AppSpacing.sm,
+            children: <Widget>[
+              if (onEditVehicle != null)
+                OutlinedButton.icon(
+                  key: const Key('vehicle_edit_button'),
+                  onPressed: () => showVehicleEditDialog(
+                    context,
+                    vehicle: vehicle,
+                    onSubmit: onEditVehicle!,
+                  ),
+                  icon: const Icon(Icons.edit_outlined, size: 18),
+                  label: const Text(AppStrings.vehicleEditButton),
+                ),
+              if (onToggleQrActive != null)
+                OutlinedButton.icon(
+                  key: const Key('qr_toggle_active_button'),
+                  onPressed: () => showQrToggleActiveDialog(
+                    context,
+                    currentlyActive: vehicle.qrActive,
+                    onConfirm: () => onToggleQrActive!(!vehicle.qrActive),
+                  ),
+                  icon: Icon(
+                    vehicle.qrActive
+                        ? Icons.pause_circle_outline
+                        : Icons.play_circle_outline,
+                    size: 18,
+                  ),
+                  label: Text(
+                    vehicle.qrActive
+                        ? AppStrings.qrDeactivateButton
+                        : AppStrings.qrActivateButton,
+                  ),
+                ),
+              if (onDeleteVehicle != null)
+                TextButton.icon(
+                  key: const Key('vehicle_delete_button'),
+                  onPressed: () => showVehicleDeleteDialog(
+                    context,
+                    vehicle: vehicle,
+                    onConfirm: onDeleteVehicle!,
+                  ),
+                  icon: Icon(Icons.delete_outline, size: 18, color: qp.danger),
+                  label: Text(
+                    AppStrings.vehicleDeleteButton,
+                    style: AppTypography.fieldLabel.copyWith(color: qp.danger),
+                  ),
+                ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 
@@ -252,6 +359,8 @@ class VehicleQrScreen extends StatelessWidget {
     final qrCard = QrAccessCard(data: vehicle, tokenRefreshed: tokenRefreshed);
     final infoCard = _buildInfoCard(context, vehicle);
     final actions = _buildActions();
+    final belongingsCard = _buildBelongingsSection(vehicle);
+    final manageCard = _buildManageCard(context, vehicle);
 
     if (context.isDesktop) {
       return SingleChildScrollView(
@@ -270,6 +379,14 @@ class VehicleQrScreen extends StatelessWidget {
                     infoCard,
                     const SizedBox(height: AppSpacing.md),
                     actions,
+                    if (belongingsCard != null) ...<Widget>[
+                      const SizedBox(height: AppSpacing.md),
+                      belongingsCard,
+                    ],
+                    if (manageCard != null) ...<Widget>[
+                      const SizedBox(height: AppSpacing.md),
+                      manageCard,
+                    ],
                   ],
                 ),
               ),
@@ -295,6 +412,14 @@ class VehicleQrScreen extends StatelessWidget {
                   infoCard,
                   const SizedBox(height: AppSpacing.md),
                   actions,
+                  if (belongingsCard != null) ...<Widget>[
+                    const SizedBox(height: AppSpacing.md),
+                    belongingsCard,
+                  ],
+                  if (manageCard != null) ...<Widget>[
+                    const SizedBox(height: AppSpacing.md),
+                    manageCard,
+                  ],
                 ],
               ),
             ),

@@ -1,5 +1,22 @@
 import 'package:material_ui/material_ui.dart';
 
+/// Sumber pemilihan foto barang bawaan di layar Detail Motor.
+enum BelongingPhotoPickSource { gallery, camera }
+
+/// Item tampilan satu foto barang bawaan dari bucket privat (`signedUrl`).
+@immutable
+class BelongingPhotoViewItem {
+  const BelongingPhotoViewItem({
+    required this.id,
+    required this.storagePath,
+    this.signedUrl,
+  });
+
+  final String id;
+  final String storagePath;
+  final String? signedUrl;
+}
+
 /// Data tampilan untuk layar Kartu Akses QR dan detail kendaraan.
 @immutable
 class VehicleQrViewData {
@@ -14,6 +31,7 @@ class VehicleQrViewData {
     this.vehicleSubtitle,
     this.registeredSinceLabel,
     this.belongingLabels = const <String>[],
+    this.belongingPhotos = const <BelongingPhotoViewItem>[],
   });
 
   final String vehicleId;
@@ -26,4 +44,5 @@ class VehicleQrViewData {
   final String? vehicleSubtitle;
   final String? registeredSinceLabel;
   final List<String> belongingLabels;
+  final List<BelongingPhotoViewItem> belongingPhotos;
 }

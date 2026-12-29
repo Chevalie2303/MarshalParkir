@@ -53,10 +53,10 @@ Acuan tugas rinci: `TASKS.md` · Struktur teknis: `ARCHITECTURE.md`
 ### Zakia — Kendaraan, Barang Bawaan & QR
 - [x] Form registrasi motor: no polisi, nama STNK, nomor rangka (logika + validator)
 - [x] Normalisasi no polisi
-- [x] Daftar motor milik pengguna, hapus (repository `deleteVehicle`)
-- [x] Upload foto barang bawaan (opsional, maks 5): pilih, kompres, upload, hapus (`BelongingPhotoService`)
+- [x] Daftar motor milik pengguna, edit (`VehicleEditDialog` + `updateVehicle`), hapus (`VehicleDeleteDialog` + `deleteVehicle`)
+- [x] Upload foto barang bawaan (opsional, maks 5): pilih, kompres, upload, galeri *signed URL* di Detail Motor (`BelongingPhotosCard`), hapus (`BelongingPhotoService`)
 - [x] Generate `qrToken` acak dan tampilkan QR
-- [x] Simpan QR sebagai gambar PNG (`QrImageExporter`); nonaktifkan / buat ulang QR (`regenerate_qr_token`)
+- [x] Simpan QR sebagai gambar PNG (`QrImageExporter`); nonaktifkan / aktifkan kembali QR (`QrToggleActiveDialog`); buat ulang QR (`regenerate_qr_token`)
 
 ### Dhani — Scan, Riwayat, Admin & Rilis
 - [x] Layar scan (`mobile_scanner`) + fallback web (input manual no polisi via `scan_by_plate`)

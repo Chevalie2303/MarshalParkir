@@ -201,3 +201,144 @@ class QrSavedDialog extends StatelessWidget {
     );
   }
 }
+
+/// Menampilkan dialog konfirmasi untuk menonaktifkan / mengaktifkan kembali kartu QR.
+Future<void> showQrToggleActiveDialog(
+  BuildContext context, {
+  required bool currentlyActive,
+  required Future<void> Function() onConfirm,
+}) {
+  return showDialog<void>(
+    context: context,
+    builder: (_) => QrToggleActiveDialog(
+      currentlyActive: currentlyActive,
+      onConfirm: onConfirm,
+    ),
+  );
+}
+
+/// Dialog konfirmasi ubah status aktif QR milik pengguna.
+class QrToggleActiveDialog extends StatefulWidget {
+  const QrToggleActiveDialog({
+    required this.currentlyActive,
+    required this.onConfirm,
+    super.key,
+  });
+
+  final bool currentlyActive;
+  final Future<void> Function() onConfirm;
+
+  @override
+  State<QrToggleActiveDialog> createState() => _QrToggleActiveDialogState();
+}
+
+class _QrToggleActiveDialogState extends State<QrToggleActiveDialog> {
+  bool _submitting = false;
+  String? _errorMessage;
+
+  Future<void> _handleConfirm() async {
+    if (_submitting) return;
+    setState(() {
+      _submitting = true;
+      _errorMessage = null;
+    });
+    try {
+      await widget.onConfirm();
+      if (!mounted) return;
+      Navigator.of(context).pop();
+    } catch (error) {
+      if (!mounted) return;
+      setState(() {
+        _submitting = false;
+        _errorMessage = error.toString().replaceFirst('Exception: ', '');
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final theme = Theme.of(context);
+    final qp = context.qpColors;
+    final deactivating = widget.currentlyActive;
+
+    return PopScope(
+      canPop: !_submitting,
+      child: Dialog(
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(maxWidth: 420),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.all(AppSpacing.lg),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: <Widget>[
+                Center(
+                  child: Container(
+                    width: 56,
+                    height: 56,
+                    decoration: BoxDecoration(
+                      color: deactivating
+                          ? qp.dangerContainer
+                          : qp.successContainer,
+                      shape: BoxShape.circle,
+                    ),
+                    child: Icon(
+                      deactivating
+                          ? Icons.pause_circle_outline
+                          : Icons.play_circle_outline,
+                      size: 30,
+                      color: deactivating ? qp.danger : qp.success,
+                    ),
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.md),
+                Text(
+                  deactivating
+                      ? AppStrings.qrDeactivateDialogTitle
+                      : AppStrings.qrActivateDialogTitle,
+                  textAlign: TextAlign.center,
+                  style: AppTypography.title.copyWith(
+                    color: theme.colorScheme.onSurface,
+                  ),
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                Text(
+                  deactivating
+                      ? AppStrings.qrDeactivateDialogMessage
+                      : AppStrings.qrActivateDialogMessage,
+                  textAlign: TextAlign.center,
+                  style: AppTypography.small.copyWith(color: qp.secondaryText),
+                ),
+                if (_errorMessage != null) ...<Widget>[
+                  const SizedBox(height: AppSpacing.md),
+                  AppCalloutBanner(
+                    tone: AppCalloutTone.danger,
+                    message: _errorMessage!,
+                  ),
+                ],
+                const SizedBox(height: AppSpacing.lg),
+                AppButton(
+                  label: deactivating
+                      ? AppStrings.qrDeactivateConfirmCta
+                      : AppStrings.qrActivateConfirmCta,
+                  variant: deactivating
+                      ? AppButtonVariant.danger
+                      : AppButtonVariant.primary,
+                  isLoading: _submitting,
+                  onPressed: _handleConfirm,
+                ),
+                const SizedBox(height: AppSpacing.sm),
+                AppButton(
+                  label: AppStrings.qrCancelCta,
+                  variant: AppButtonVariant.neutral,
+                  onPressed:
+                      _submitting ? null : () => Navigator.of(context).pop(),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
+}
