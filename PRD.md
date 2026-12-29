@@ -81,13 +81,13 @@ Aplikasi parkir motor yang memakai QR Code sebagai akses masuk dan keluar. Pemil
 ## 8. Keputusan Terbuka
 - [x] Backend: **Supabase** (Postgres + Auth + Storage + RLS) — dipilih; satu platform gratis, Postgres asli, tanpa backend API terpisah
 - [x] Biaya parkir: tarif flat **Rp 2.000 / motor selesai parkir**, dicatat otomatis di backend & khusus untuk rekap keuangan Admin (tanpa payment gateway di v1)
-- [ ] Verifikasi STNK: input manual saja atau upload foto STNK?
-- [ ] Scan oleh petugas saja, atau ada gerbang self-scan?
-- [ ] Apakah petugas harus menyetujui pendaftaran motor sebelum QR aktif?
+- [x] Verifikasi STNK: **input manual data STNK** (no polisi, nama STNK, nomor rangka) di v1 — tanpa upload foto STNK
+- [x] Scan oleh **petugas** di gerbang (dengan fallback input manual no polisi di web); gerbang self-scan di luar cakupan v1
+- [x] QR **langsung aktif otomatis** saat kendaraan selesai didaftarkan (tanpa approval manual petugas); pemilik atau admin dapat menonaktifkan/membuat ulang QR kapan saja
 
 ## 9. Kriteria Selesai (MVP)
-- [ ] Pengguna bisa daftar motor dan mendapat QR
-- [ ] Foto barang bawaan opsional berfungsi
-- [ ] Petugas bisa scan masuk dan keluar dengan hasil validasi yang benar
-- [ ] Log keluar-masuk tersimpan dan bisa dilihat admin
-- [ ] Berjalan di Android dan web
+- [x] Pengguna bisa daftar motor dan mendapat QR
+- [x] Foto barang bawaan opsional berfungsi
+- [x] Petugas bisa scan masuk dan keluar dengan hasil validasi yang benar
+- [x] Log keluar-masuk tersimpan dan bisa dilihat admin
+- [x] Berjalan di Android (teruji build & emulator; rebuild APK final menyusul) dan web (live di GitHub Pages)

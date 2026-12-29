@@ -47,7 +47,7 @@ Acuan tugas rinci: `TASKS.md` · Struktur teknis: `ARCHITECTURE.md`
 - [x] Fitur autentikasi dan role (`user`, `officer`, `admin`) + route guard (`appRouterProvider`)
 - [x] Repository & data source untuk `users`, `vehicles`, `parking_logs`, dan RPC `admin_revenue_*`
 - [x] Transaksi keunikan no polisi dan nomor rangka (constraint UNIQUE + mapping error `23505`)
-- [ ] Verifikasi Supabase RLS (tabel) & Storage policy per role di proyek live
+- [x] Verifikasi Supabase RLS (tabel) & Storage policy per role di proyek live (32/32 skenario E2E lulus)
 - [x] Setup CI sederhana (`flutter analyze` dan unit test; full `flutter test` menunggu update workflow GitHub)
 
 ### Zakia — Kendaraan, Barang Bawaan & QR
@@ -64,7 +64,8 @@ Acuan tugas rinci: `TASKS.md` · Struktur teknis: `ARCHITECTURE.md`
 - [x] Tampilan ringkasan motor + jumlah foto barang untuk petugas
 - [x] Riwayat parkir pengguna (`ParkingHistoryPage`)
 - [x] Panel admin web: daftar motor, pencarian, log, nonaktifkan QR, pendapatan Rp 2.000, ekspor CSV nyata (`fee_idr`)
-- [ ] Unit/widget test final end-to-end dengan Supabase live, build APK, deploy web
+- [x] Uji E2E backend dengan Supabase live (32/32 lulus) & deploy Web ke GitHub Pages
+- [ ] Rebuild APK Android final & uji UI manual end-to-end di perangkat/emulator
 
 ## 3. Urutan & Ketergantungan
 ```
