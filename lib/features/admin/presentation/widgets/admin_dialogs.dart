@@ -158,21 +158,40 @@ class AdminVehicleDetailDialog extends StatelessWidget {
                                 ),
                                 child: Row(
                                   children: <Widget>[
-                                    Container(
-                                      width: 36,
-                                      height: 36,
-                                      decoration: BoxDecoration(
-                                        color: qp.primarySoft,
-                                        borderRadius: AppRadius.smAll,
-                                      ),
-                                      child: Icon(
-                                        Icons.photo_camera_outlined,
-                                        size: 18,
-                                        color: theme.brightness ==
-                                                Brightness.dark
-                                            ? AppColors.darkPrimary
-                                            : AppColors.primary500,
-                                      ),
+                                    Builder(
+                                      builder: (context) {
+                                        final fallbackIcon = Container(
+                                          width: 44,
+                                          height: 44,
+                                          decoration: BoxDecoration(
+                                            color: qp.primarySoft,
+                                            borderRadius: AppRadius.smAll,
+                                          ),
+                                          child: Icon(
+                                            Icons.photo_camera_outlined,
+                                            size: 18,
+                                            color: theme.brightness ==
+                                                    Brightness.dark
+                                                ? AppColors.darkPrimary
+                                                : AppColors.primary500,
+                                          ),
+                                        );
+                                        final url = item.signedUrl;
+                                        if (url == null || url.isEmpty) {
+                                          return fallbackIcon;
+                                        }
+                                        return ClipRRect(
+                                          borderRadius: AppRadius.smAll,
+                                          child: Image.network(
+                                            url,
+                                            width: 44,
+                                            height: 44,
+                                            fit: BoxFit.cover,
+                                            errorBuilder: (_, _, _) =>
+                                                fallbackIcon,
+                                          ),
+                                        );
+                                      },
                                     ),
                                     const SizedBox(width: 10),
                                     Expanded(

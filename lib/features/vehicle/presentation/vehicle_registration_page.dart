@@ -1,8 +1,11 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router.dart';
+import '../../../core/constants/app_strings.dart';
 import '../../../core/errors/app_failure.dart';
 import '../../belongings/data/belonging_photo_service.dart';
 import '../../vehicles/data/vehicle_repository.dart';
@@ -27,9 +30,42 @@ class _VehicleRegistrationPageState
   String? _plateError;
   String? _chassisError;
 
+  Future<ImageSource?> _selectPhotoSource() async {
+    if (kIsWeb) return ImageSource.gallery;
+    return showModalBottomSheet<ImageSource>(
+      context: context,
+      builder: (sheetContext) => SafeArea(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: <Widget>[
+            const ListTile(
+              title: Text(
+                AppStrings.vehicleRegPickSourceTitle,
+                style: TextStyle(fontWeight: FontWeight.w700),
+              ),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_camera_outlined),
+              title: const Text(AppStrings.belongingsAddCameraCta),
+              onTap: () => Navigator.of(sheetContext).pop(ImageSource.camera),
+            ),
+            ListTile(
+              leading: const Icon(Icons.photo_library_outlined),
+              title: const Text(AppStrings.belongingsAddGalleryCta),
+              onTap: () => Navigator.of(sheetContext).pop(ImageSource.gallery),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   Future<BelongingPhotoDraft?> _pickPhoto() async {
-    final picked =
-        await ref.read(belongingPhotoServiceProvider).pickAndCompress();
+    final source = await _selectPhotoSource();
+    if (source == null || !mounted) return null;
+    final picked = await ref
+        .read(belongingPhotoServiceProvider)
+        .pickAndCompress(source: source);
     if (picked == null) return null;
     _pickedById[picked.id] = picked;
     return BelongingPhotoDraft(
@@ -58,15 +94,27 @@ class _VehicleRegistrationPageState
           .map((d) => _pickedById[d.id])
           .whereType<PickedBelongingPhoto>()
           .toList();
+      var photoUploadFailed = false;
       if (selectedPhotos.isNotEmpty) {
-        await ref.read(belongingPhotoServiceProvider).uploadSelectedPhotos(
-              vehicleId: vehicle.id,
-              photos: selectedPhotos,
-            );
+        try {
+          await ref.read(belongingPhotoServiceProvider).uploadSelectedPhotos(
+                vehicleId: vehicle.id,
+                photos: selectedPhotos,
+              );
+        } catch (_) {
+          photoUploadFailed = true;
+        }
       }
 
       ref.invalidate(myVehiclesProvider);
       if (!mounted) return;
+      if (photoUploadFailed) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(
+            content: Text(AppStrings.vehicleRegPartialPhotoWarning),
+          ),
+        );
+      }
       await showRegistrationSuccessDialog(
         context,
         plateNumber: vehicle.plateNumber,
@@ -90,7 +138,9 @@ class _VehicleRegistrationPageState
       setState(() => _errorMessage = e.message);
     } catch (_) {
       if (!mounted) return;
-      setState(() => _errorMessage = 'Registrasi motor gagal. Silakan coba lagi.');
+      setState(
+        () => _errorMessage = 'Registrasi motor gagal. Silakan coba lagi.',
+      );
     } finally {
       if (mounted) setState(() => _isSubmitting = false);
     }
@@ -105,7 +155,8 @@ class _VehicleRegistrationPageState
       chassisErrorText: _chassisError,
       onPickPhoto: _pickPhoto,
       onSubmit: _handleSubmit,
-      onBack: () => context.canPop() ? context.pop() : context.go(AppRouter.home),
+      onBack: () =>
+          context.canPop() ? context.pop() : context.go(AppRouter.home),
     );
   }
 }

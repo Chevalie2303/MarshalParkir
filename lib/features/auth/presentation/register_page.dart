@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/router.dart';
+import '../../../core/constants/app_strings.dart';
 import '../../../core/errors/app_failure.dart';
 import 'auth_controller.dart';
 import 'auth_screens.dart';
@@ -19,20 +20,47 @@ class _RegisterPageState extends ConsumerState<RegisterPage> {
   bool _isSubmitting = false;
   String? _errorMessage;
 
+  Future<void> _showVerifyEmailDialog() async {
+    await showDialog<void>(
+      context: context,
+      barrierDismissible: false,
+      builder: (dialogContext) => AlertDialog(
+        title: const Text(AppStrings.authSignUpVerifyTitle),
+        content: const Text(AppStrings.authSignUpVerifyMessage),
+        actions: <Widget>[
+          FilledButton(
+            onPressed: () {
+              Navigator.of(dialogContext).pop();
+              if (mounted) context.go(AppRouter.login);
+            },
+            child: const Text(AppStrings.authSignUpVerifyCta),
+          ),
+        ],
+      ),
+    );
+  }
+
   Future<void> _handleSubmit(RegisterFormData data) async {
     setState(() {
       _isSubmitting = true;
       _errorMessage = null;
     });
     try {
-      final profile = await ref.read(authSessionProvider.notifier).signUp(
+      final result = await ref.read(authSessionProvider.notifier).signUp(
             name: data.fullName,
             email: data.email,
             phone: data.phone,
             password: data.password,
           );
       if (!mounted) return;
-      context.go(RoleRouteGuard.defaultHomeForRole(profile.role));
+      if (result.requiresEmailConfirmation) {
+        await _showVerifyEmailDialog();
+        return;
+      }
+      final profile = result.profile;
+      if (profile != null) {
+        context.go(RoleRouteGuard.defaultHomeForRole(profile.role));
+      }
     } on AppFailure catch (e) {
       if (!mounted) return;
       setState(() => _errorMessage = e.message);

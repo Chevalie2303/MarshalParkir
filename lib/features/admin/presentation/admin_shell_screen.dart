@@ -28,6 +28,9 @@ class AdminShellScreen extends StatefulWidget {
     this.onToggleQrActive,
     this.onAddOfficer,
     this.onDownloadCsv,
+    this.onOpenScan,
+    this.onOpenUserHome,
+    this.onSignOut,
     super.key,
   });
 
@@ -39,6 +42,9 @@ class AdminShellScreen extends StatefulWidget {
   final void Function(String vehicleId, bool nextActive)? onToggleQrActive;
   final ValueChanged<NewOfficerFormData>? onAddOfficer;
   final ValueChanged<AdminCsvPeriodOption>? onDownloadCsv;
+  final VoidCallback? onOpenScan;
+  final VoidCallback? onOpenUserHome;
+  final VoidCallback? onSignOut;
 
   @override
   State<AdminShellScreen> createState() => _AdminShellScreenState();
@@ -177,6 +183,17 @@ class _AdminShellScreenState extends State<AdminShellScreen> {
               ],
             ),
           ),
+          if (widget.onSignOut != null)
+            IconButton(
+              key: const Key('admin_sidebar_sign_out'),
+              tooltip: AppStrings.profileSignOutCta,
+              onPressed: widget.onSignOut,
+              icon: const Icon(
+                Icons.logout,
+                size: 18,
+                color: AppColors.neutral300,
+              ),
+            ),
         ],
       ),
     );
@@ -348,18 +365,106 @@ class _AdminShellScreenState extends State<AdminShellScreen> {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: AppSpacing.sm),
           child: Center(
-            child: CircleAvatar(
-              radius: 17,
-              backgroundColor: qp.primarySoft,
-              child: Text(
-                data.adminInitials,
-                style: AppTypography.caption.copyWith(
-                  color: theme.brightness == Brightness.dark
-                      ? AppColors.blueSkySoft
-                      : AppColors.primary500,
-                ),
-              ),
-            ),
+            child: (widget.onOpenScan != null ||
+                    widget.onOpenUserHome != null ||
+                    widget.onSignOut != null)
+                ? PopupMenuButton<String>(
+                    key: const Key('admin_account_menu'),
+                    tooltip: data.adminName,
+                    onSelected: (value) {
+                      switch (value) {
+                        case 'scan':
+                          widget.onOpenScan?.call();
+                        case 'home':
+                          widget.onOpenUserHome?.call();
+                        case 'signout':
+                          widget.onSignOut?.call();
+                      }
+                    },
+                    itemBuilder: (menuContext) => <PopupMenuEntry<String>>[
+                      if (widget.onOpenScan != null)
+                        const PopupMenuItem<String>(
+                          value: 'scan',
+                          child: Row(
+                            children: <Widget>[
+                              Icon(Icons.qr_code_scanner, size: 18),
+                              SizedBox(width: 10),
+                              Flexible(
+                                child: Text(
+                                  AppStrings.adminSwitchToScan,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      if (widget.onOpenUserHome != null)
+                        const PopupMenuItem<String>(
+                          value: 'home',
+                          child: Row(
+                            children: <Widget>[
+                              Icon(Icons.two_wheeler_outlined, size: 18),
+                              SizedBox(width: 10),
+                              Flexible(
+                                child: Text(
+                                  AppStrings.adminSwitchToHome,
+                                  overflow: TextOverflow.ellipsis,
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      if ((widget.onOpenScan != null ||
+                              widget.onOpenUserHome != null) &&
+                          widget.onSignOut != null)
+                        const PopupMenuDivider(),
+                      if (widget.onSignOut != null)
+                        PopupMenuItem<String>(
+                          value: 'signout',
+                          child: Row(
+                            children: <Widget>[
+                              Icon(
+                                Icons.logout,
+                                size: 18,
+                                color: qp.danger,
+                              ),
+                              const SizedBox(width: 10),
+                              Flexible(
+                                child: Text(
+                                  AppStrings.profileSignOutCta,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: TextStyle(color: qp.danger),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                    ],
+                    child: CircleAvatar(
+                      radius: 17,
+                      backgroundColor: qp.primarySoft,
+                      child: Text(
+                        data.adminInitials,
+                        style: AppTypography.caption.copyWith(
+                          color: theme.brightness == Brightness.dark
+                              ? AppColors.blueSkySoft
+                              : AppColors.primary500,
+                        ),
+                      ),
+                    ),
+                  )
+                : CircleAvatar(
+                    radius: 17,
+                    backgroundColor: qp.primarySoft,
+                    child: Text(
+                      data.adminInitials,
+                      style: AppTypography.caption.copyWith(
+                        color: theme.brightness == Brightness.dark
+                            ? AppColors.blueSkySoft
+                            : AppColors.primary500,
+                      ),
+                    ),
+                  ),
           ),
         ),
       ],

@@ -293,6 +293,36 @@ class VehicleRepository {
     }
   }
 
+  /// Ambil seluruh foto barang bawaan yang dikelompokkan per `vehicle_id`
+  /// (khusus `officer`/`admin` sesuai RLS). Signed URL bersifat best-effort.
+  Future<Map<String, List<BelongingPhotoRecord>>>
+      fetchAllBelongingPhotosGrouped() async {
+    try {
+      final rows = await _client
+          .from('belonging_photos')
+          .select()
+          .order('created_at', ascending: true);
+
+      final grouped = <String, List<BelongingPhotoRecord>>{};
+      for (final row in rows) {
+        final path = row['storage_path'] as String;
+        String? url;
+        try {
+          url = await createSignedPhotoUrl(path);
+        } catch (_) {
+          url = null;
+        }
+        final record = BelongingPhotoRecord.fromJson(row, signedUrl: url);
+        grouped
+            .putIfAbsent(record.vehicleId, () => <BelongingPhotoRecord>[])
+            .add(record);
+      }
+      return grouped;
+    } catch (e) {
+      throw SupabaseErrorMapper.map(e);
+    }
+  }
+
   Future<String> createSignedPhotoUrl(
     String storagePath, {
     int expiresInSeconds = 300,

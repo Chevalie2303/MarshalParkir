@@ -205,7 +205,7 @@ begin
     new.id,
     coalesce(new.raw_user_meta_data ->> 'name', ''),
     new.email,
-    new.phone
+    coalesce(new.phone, nullif(btrim(new.raw_user_meta_data ->> 'phone'), ''))
   )
   on conflict (id) do nothing;
   return new;

@@ -34,6 +34,7 @@ class ScanResultViewData {
     this.stnkName,
     this.durationLabel,
     this.belongingSummary,
+    this.belongingPhotoUrls = const <String>[],
     this.reasonLabel,
   });
 
@@ -45,5 +46,6 @@ class ScanResultViewData {
   final String? stnkName;
   final String? durationLabel;
   final String? belongingSummary;
+  final List<String> belongingPhotoUrls;
   final String? reasonLabel;
 }

@@ -74,20 +74,24 @@ class AuthSessionNotifier extends Notifier<AuthSessionState> {
     return profile;
   }
 
-  Future<AppUserProfile> signUp({
+  Future<SignUpResult> signUp({
     required String name,
     required String email,
     required String password,
     String? phone,
   }) async {
-    final profile = await ref.read(authRepositoryProvider).signUp(
+    final result = await ref.read(authRepositoryProvider).signUp(
           name: name,
           email: email,
           password: password,
           phone: phone,
         );
-    state = AuthSessionState(isLoading: false, profile: profile);
-    return profile;
+    if (!result.requiresEmailConfirmation && result.profile != null) {
+      state = AuthSessionState(isLoading: false, profile: result.profile);
+    } else {
+      state = const AuthSessionState(isLoading: false);
+    }
+    return result;
   }
 
   Future<void> resetPassword(String email) {

@@ -2,8 +2,10 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/router.dart';
 import '../../../core/constants/app_strings.dart';
 import '../../../core/constants/user_role.dart';
 import '../../../core/errors/app_failure.dart';
@@ -38,26 +40,89 @@ String _dayShort(int weekday) {
   };
 }
 
+/// Menghitung ringkasan pendapatan fallback dari `parking_logs` bila RPC
+/// `admin_revenue_summary` belum terpasang di proyek Supabase.
+AdminRevenueSummaryRecord _buildFallbackRevenueSummary(
+  List<ParkingLogRecord> logs,
+  DateTime now,
+) {
+  final todayStart = DateTime(now.year, now.month, now.day);
+  final weekStart = todayStart.subtract(const Duration(days: 6));
+  final monthStart = DateTime(now.year, now.month, 1);
+  const flatFee = 2000;
+
+  var todayCount = 0;
+  var todayTotal = 0;
+  var weekCount = 0;
+  var weekTotal = 0;
+  var monthCount = 0;
+  var monthTotal = 0;
+
+  for (final l in logs) {
+    if (l.type != 'out') continue;
+    final fee = l.feeIdr > 0 ? l.feeIdr : flatFee;
+    final local = l.createdAt.toLocal();
+    if (!local.isBefore(todayStart)) {
+      todayCount++;
+      todayTotal += fee;
+    }
+    if (!local.isBefore(weekStart)) {
+      weekCount++;
+      weekTotal += fee;
+    }
+    if (!local.isBefore(monthStart)) {
+      monthCount++;
+      monthTotal += fee;
+    }
+  }
+
+  return AdminRevenueSummaryRecord(
+    flatFeeIdr: flatFee,
+    todayCount: todayCount,
+    todayRevenueIdr: todayTotal,
+    weekCount: weekCount,
+    weekRevenueIdr: weekTotal,
+    monthCount: monthCount,
+    monthRevenueIdr: monthTotal,
+  );
+}
+
 /// Provider data lengkap Panel Admin Web langsung dari tabel & RPC Supabase.
 final adminPanelDataProvider = FutureProvider<AdminPanelViewData>((ref) async {
+  final uid = ref.watch(authSessionProvider.select((s) => s.profile?.id));
+  if (uid == null) {
+    return AdminPanelViewData.demo();
+  }
+
   final vehicleRepo = ref.watch(vehicleRepositoryProvider);
   final authRepo = ref.watch(authRepositoryProvider);
   final logRepo = ref.watch(parkingLogRepositoryProvider);
   final currentProfile = ref.watch(authSessionProvider).profile;
 
-  final results = await Future.wait<Object>(<Future<Object>>[
+  final results = await Future.wait<Object?>(<Future<Object?>>[
     vehicleRepo.fetchAllVehicles(),
     authRepo.fetchAllUsers(),
     logRepo.fetchLogs(limit: 500),
-    logRepo.fetchAdminRevenueSummary(),
-    logRepo.fetchAdminRevenueRecords(days: 7, limit: 200),
+    logRepo
+        .fetchAdminRevenueSummary()
+        .then<AdminRevenueSummaryRecord?>((v) => v)
+        .catchError((_) => null),
+    logRepo
+        .fetchAdminRevenueRecords(days: 30, limit: 500)
+        .catchError((_) => const <AdminRevenueRowRecord>[]),
+    vehicleRepo
+        .fetchAllBelongingPhotosGrouped()
+        .catchError((_) => const <String, List<BelongingPhotoRecord>>{}),
   ]);
 
   final vehicles = results[0] as List<VehicleRecord>;
   final users = results[1] as List<AppUserProfile>;
   final logs = results[2] as List<ParkingLogRecord>;
-  final revSummary = results[3] as AdminRevenueSummaryRecord;
-  final revRows = results[4] as List<AdminRevenueRowRecord>;
+  final now = DateTime.now();
+  final revSummary = (results[3] as AdminRevenueSummaryRecord?) ??
+      _buildFallbackRevenueSummary(logs, now);
+  final revRows30 = results[4] as List<AdminRevenueRowRecord>;
+  final photosByVehicle = results[5] as Map<String, List<BelongingPhotoRecord>>;
 
   final userById = <String, AppUserProfile>{for (final u in users) u.id: u};
   final stnkByVehicleId = <String, String>{
@@ -70,15 +135,15 @@ final adminPanelDataProvider = FutureProvider<AdminPanelViewData>((ref) async {
 
   final parkedNow = vehicles.where((v) => v.insideNow).length;
   final outsideCount = vehicles.length - parkedNow;
-  final now = DateTime.now();
 
   // Hitung arus kendaraan 7 hari terakhir dari log nyata.
+  final todayStart = DateTime(now.year, now.month, now.day);
+  final weekStart = todayStart.subtract(const Duration(days: 6));
   final dayCounts = <DateTime, int>{};
   for (var i = 6; i >= 0; i--) {
-    final day = DateTime(now.year, now.month, now.day).subtract(Duration(days: i));
+    final day = todayStart.subtract(Duration(days: i));
     dayCounts[day] = 0;
   }
-  final todayStart = DateTime(now.year, now.month, now.day);
   final scanCountByOfficer = <String, int>{};
   for (final l in logs) {
     final local = l.createdAt.toLocal();
@@ -129,6 +194,15 @@ final adminPanelDataProvider = FutureProvider<AdminPanelViewData>((ref) async {
 
   final vehicleRows = vehicles.map((v) {
     final owner = userById[v.ownerId];
+    final photos = photosByVehicle[v.id] ?? const <BelongingPhotoRecord>[];
+    final belongings = List<AdminBelongingAttachment>.generate(
+      photos.length,
+      (idx) => AdminBelongingAttachment(
+        label: 'Foto ${idx + 1}',
+        sizeNote: 'Bucket privat · Signed URL',
+        signedUrl: photos[idx].signedUrl,
+      ),
+    );
     return AdminVehicleRow(
       id: v.id,
       plateNumber: v.plateNumber,
@@ -139,6 +213,7 @@ final adminPanelDataProvider = FutureProvider<AdminPanelViewData>((ref) async {
       qrToken: v.qrToken,
       insideNow: v.insideNow,
       qrActive: v.qrActive,
+      belongings: belongings,
     );
   }).toList();
 
@@ -172,7 +247,11 @@ final adminPanelDataProvider = FutureProvider<AdminPanelViewData>((ref) async {
     );
   }).toList();
 
-  final todayTx = revRows
+  final weekRevRows = revRows30
+      .where((r) => !r.exitedAt.toLocal().isBefore(weekStart))
+      .toList();
+
+  final todayTx = weekRevRows
       .where((r) => !r.exitedAt.toLocal().isBefore(todayStart))
       .map(
         (r) => AdminRevenueTransaction(
@@ -192,7 +271,7 @@ final adminPanelDataProvider = FutureProvider<AdminPanelViewData>((ref) async {
     final d = todayStart.subtract(Duration(days: i));
     weekDayCounts[d] = 0;
   }
-  for (final r in revRows) {
+  for (final r in weekRevRows) {
     final local = r.exitedAt.toLocal();
     final key = DateTime(local.year, local.month, local.day);
     if (weekDayCounts.containsKey(key)) {
@@ -209,21 +288,27 @@ final adminPanelDataProvider = FutureProvider<AdminPanelViewData>((ref) async {
     );
   }).toList();
 
-  final csvLogs = CsvExporter.buildParkingLogsCsv(
-    logs: logs.take(10).toList(),
+  final todayLogs =
+      logs.where((l) => !l.createdAt.toLocal().isBefore(todayStart)).toList();
+  final dailyFullCsv = CsvExporter.buildParkingLogsCsv(
+    logs: todayLogs,
     stnkByVehicleId: stnkByVehicleId,
     officerById: officerNamesById,
   );
-  final csvRev = CsvExporter.buildRevenueRecordsCsv(revRows);
-  final fullLogsCsv = CsvExporter.buildParkingLogsCsv(
-    logs: logs,
+  final dailyPreviewCsv = CsvExporter.buildParkingLogsCsv(
+    logs: todayLogs.take(10).toList(),
     stnkByVehicleId: stnkByVehicleId,
     officerById: officerNamesById,
   );
+  final weeklyFullCsv = CsvExporter.buildRevenueRecordsCsv(weekRevRows);
+  final weeklyPreviewCsv =
+      CsvExporter.buildRevenueRecordsCsv(weekRevRows.take(10).toList());
+  final monthlyFullCsv = CsvExporter.buildRevenueRecordsCsv(revRows30);
+  final monthlyPreviewCsv =
+      CsvExporter.buildRevenueRecordsCsv(revRows30.take(10).toList());
 
-  final todayPct = vehicles.isEmpty
-      ? 0
-      : ((parkedNow / vehicles.length) * 100).round();
+  final todayPct =
+      vehicles.isEmpty ? 0 : ((parkedNow / vehicles.length) * 100).round();
 
   return AdminPanelViewData(
     adminName: (currentProfile?.name.isNotEmpty ?? false)
@@ -281,8 +366,10 @@ final adminPanelDataProvider = FutureProvider<AdminPanelViewData>((ref) async {
         exitedCount: revSummary.todayCount,
         totalRevenueIdr: revSummary.todayRevenueIdr,
         anomalyCount: 0,
-        estimatedSizeLabel: 'Ukuran: ${(fullLogsCsv.length / 1024).toStringAsFixed(1)} KB',
-        previewCsv: csvLogs,
+        estimatedSizeLabel:
+            'Ukuran: ${(dailyFullCsv.length / 1024).toStringAsFixed(1)} KB',
+        previewCsv: dailyPreviewCsv,
+        fullCsv: dailyFullCsv,
       ),
       AdminCsvPeriodOption(
         id: 'weekly',
@@ -293,8 +380,10 @@ final adminPanelDataProvider = FutureProvider<AdminPanelViewData>((ref) async {
         exitedCount: revSummary.weekCount,
         totalRevenueIdr: revSummary.weekRevenueIdr,
         anomalyCount: 0,
-        estimatedSizeLabel: 'Ukuran: ${(csvRev.length / 1024).toStringAsFixed(1)} KB',
-        previewCsv: csvRev,
+        estimatedSizeLabel:
+            'Ukuran: ${(weeklyFullCsv.length / 1024).toStringAsFixed(1)} KB',
+        previewCsv: weeklyPreviewCsv,
+        fullCsv: weeklyFullCsv,
       ),
       AdminCsvPeriodOption(
         id: 'monthly',
@@ -305,8 +394,10 @@ final adminPanelDataProvider = FutureProvider<AdminPanelViewData>((ref) async {
         exitedCount: revSummary.monthCount,
         totalRevenueIdr: revSummary.monthRevenueIdr,
         anomalyCount: 0,
-        estimatedSizeLabel: 'Ukuran: ${(csvRev.length / 1024).toStringAsFixed(1)} KB',
-        previewCsv: csvRev,
+        estimatedSizeLabel:
+            'Ukuran: ${(monthlyFullCsv.length / 1024).toStringAsFixed(1)} KB',
+        previewCsv: monthlyPreviewCsv,
+        fullCsv: monthlyFullCsv,
       ),
     ],
   );
@@ -374,12 +465,25 @@ class AdminPanelPage extends ConsumerWidget {
     BuildContext context,
     AdminCsvPeriodOption opt,
   ) async {
-    final bytes = Uint8List.fromList(utf8.encode(opt.previewCsv));
-    await FileSaver.saveBytes(
-      bytes: bytes,
-      fileName: opt.fileName,
-      mimeType: 'text/csv',
-    );
+    try {
+      final bytes = Uint8List.fromList(utf8.encode(opt.exportCsv));
+      await FileSaver.saveBytes(
+        bytes: bytes,
+        fileName: opt.fileName,
+        mimeType: 'text/csv',
+      );
+    } catch (e) {
+      if (context.mounted) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          SnackBar(content: Text('Gagal mengunduh CSV: $e')),
+        );
+      }
+    }
+  }
+
+  Future<void> _handleSignOut(BuildContext context, WidgetRef ref) async {
+    await ref.read(authSessionProvider.notifier).signOut();
+    if (context.mounted) context.go(AppRouter.login);
   }
 
   @override
@@ -391,12 +495,18 @@ class AdminPanelPage extends ConsumerWidget {
       error: (err, _) => AdminShellScreen(
         errorMessage: err.toString(),
         onRetry: () => ref.invalidate(adminPanelDataProvider),
+        onOpenScan: () => context.go(AppRouter.scan),
+        onOpenUserHome: () => context.go(AppRouter.home),
+        onSignOut: () => _handleSignOut(context, ref),
       ),
       data: (data) => AdminShellScreen(
         data: data,
         onToggleQrActive: (id, next) => _handleToggleQr(context, ref, id, next),
         onAddOfficer: (form) => _handleAddOfficer(context, ref, form),
         onDownloadCsv: (opt) => _handleDownloadCsv(context, opt),
+        onOpenScan: () => context.go(AppRouter.scan),
+        onOpenUserHome: () => context.go(AppRouter.home),
+        onSignOut: () => _handleSignOut(context, ref),
       ),
     );
   }
