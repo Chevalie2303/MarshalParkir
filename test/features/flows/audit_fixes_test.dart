@@ -1,10 +1,25 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:qparkir/core/constants/app_strings.dart';
+import 'package:qparkir/core/constants/user_role.dart';
 import 'package:qparkir/core/theme/app_theme.dart';
 import 'package:qparkir/features/admin/presentation/admin_screens.dart';
 import 'package:qparkir/features/auth/data/auth_repository.dart';
+import 'package:qparkir/features/auth/presentation/auth_controller.dart';
+import 'package:qparkir/features/history/presentation/parking_history_page.dart';
+import 'package:qparkir/features/logs/data/parking_log_repository.dart';
+import 'package:qparkir/features/scan/presentation/officer_shell_page.dart';
 import 'package:qparkir/features/scan/presentation/scan_screens.dart';
+
+class _FakeAuthSessionNotifier extends AuthSessionNotifier {
+  _FakeAuthSessionNotifier(this._initial);
+
+  final AuthSessionState _initial;
+
+  @override
+  AuthSessionState build() => _initial;
+}
 
 void _setViewport(WidgetTester tester, Size size) {
   tester.view.physicalSize = size;
@@ -188,6 +203,63 @@ void main() {
             expect(find.byType(Image), findsNWidgets(2));
             expect(tester.takeException(), isNull);
           }
+        }
+      },
+    );
+
+    testWidgets(
+      'OfficerShellPage menampilkan 3 tab petugas dan profil tanpa Daftarkan Motor',
+      (tester) async {
+        const officerProfile = AppUserProfile(
+          id: 'off-1',
+          name: 'Rizky Petugas',
+          email: 'petugas@gmail.com',
+          phone: '081234567891',
+          role: UserRole.officer,
+        );
+
+        for (final size in const <Size>[Size(390, 844), Size(1280, 900)]) {
+          _setViewport(tester, size);
+          await tester.pumpWidget(
+            ProviderScope(
+              key: ValueKey<Size>(size),
+              overrides: [
+                authSessionProvider.overrideWith(
+                  () => _FakeAuthSessionNotifier(
+                    const AuthSessionState(
+                      isLoading: false,
+                      profile: officerProfile,
+                    ),
+                  ),
+                ),
+                parkingLogsProvider.overrideWith(
+                  (ref) async => const <ParkingLogRecord>[],
+                ),
+              ],
+              child: const MaterialApp(
+                home: OfficerShellPage(
+                  scanTabOverride: Center(
+                    child: Text('Stub Scan Tab'),
+                  ),
+                ),
+              ),
+            ),
+          );
+          await tester.pumpAndSettle();
+
+          expect(find.text(AppStrings.navScanQr), findsOneWidget);
+          expect(find.text(AppStrings.navHistory), findsOneWidget);
+          expect(find.text(AppStrings.navProfile), findsOneWidget);
+          expect(find.text('Stub Scan Tab'), findsOneWidget);
+          expect(tester.takeException(), isNull);
+
+          await tester.tap(find.text(AppStrings.navProfile));
+          await tester.pumpAndSettle();
+
+          expect(find.text('Petugas Gerbang Aktif'), findsOneWidget);
+          expect(find.text(AppStrings.profileSignOutCta), findsOneWidget);
+          expect(find.text(AppStrings.profileAddVehicleTitle), findsNothing);
+          expect(tester.takeException(), isNull);
         }
       },
     );

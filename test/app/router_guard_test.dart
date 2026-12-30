@@ -69,7 +69,7 @@ void main() {
       );
     });
 
-    test('officer boleh /scan & /history namun tidak boleh /admin', () {
+    test('officer boleh /scan & /history namun diarahkan dari /admin dan /home/*', () {
       expect(
         RoleRouteGuard.evaluate(
           location: AppRouter.scan,
@@ -86,20 +86,28 @@ void main() {
         ),
         isNull,
       );
-      expect(
-        RoleRouteGuard.evaluate(
-          location: AppRouter.admin,
-          isAuthenticated: true,
-          role: UserRole.officer,
-        ),
-        AppRouter.scan,
-      );
+      for (final blocked in const <String>[
+        AppRouter.admin,
+        AppRouter.home,
+        AppRouter.registerVehicle,
+        '/home/vehicle/v-1',
+      ]) {
+        expect(
+          RoleRouteGuard.evaluate(
+            location: blocked,
+            isAuthenticated: true,
+            role: UserRole.officer,
+          ),
+          AppRouter.scan,
+        );
+      }
     });
 
-    test('admin boleh mengakses /admin, /scan, dan /history', () {
+    test('admin boleh mengakses /admin, /scan, /home, dan /history', () {
       for (final path in const <String>[
         AppRouter.admin,
         AppRouter.scan,
+        AppRouter.home,
         AppRouter.history,
       ]) {
         expect(

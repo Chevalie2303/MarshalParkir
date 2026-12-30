@@ -63,6 +63,9 @@ class _ManualScanSheetState extends State<ManualScanSheet> {
     if (!trimmed.contains('-') && PlateUtils.isValid(trimmed)) {
       return PlateUtils.normalize(trimmed);
     }
+    if (RegExp(r'^[0-9a-fA-F]{32,}$').hasMatch(trimmed)) {
+      return trimmed.toLowerCase();
+    }
     return trimmed.toUpperCase();
   }
 

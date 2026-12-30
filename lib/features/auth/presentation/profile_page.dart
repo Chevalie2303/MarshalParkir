@@ -21,7 +21,12 @@ String initialsFromName(String raw) {
 
 /// Halaman Profil terhubung ke sesi aktif Supabase & navigasi berbasis peran.
 class ProfilePage extends ConsumerWidget {
-  const ProfilePage({super.key});
+  const ProfilePage({
+    this.onOpenOfficerMode,
+    super.key,
+  });
+
+  final VoidCallback? onOpenOfficerMode;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -49,8 +54,12 @@ class ProfilePage extends ConsumerWidget {
               ),
               roleBadgeLabel: badgeLabel,
             ),
-      onAddVehicle: () => context.push(AppRouter.registerVehicle),
-      onOpenOfficerMode: role.canScan ? () => context.go(AppRouter.scan) : null,
+      onAddVehicle: role == UserRole.officer
+          ? null
+          : () => context.push(AppRouter.registerVehicle),
+      onOpenOfficerMode: role.canScan
+          ? (onOpenOfficerMode ?? () => context.go(AppRouter.scan))
+          : null,
       onOpenAdminWeb: role.canManage ? () => context.go(AppRouter.admin) : null,
       onSignOut: () async {
         await ref.read(authSessionProvider.notifier).signOut();

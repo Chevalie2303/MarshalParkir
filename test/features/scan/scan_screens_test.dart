@@ -81,6 +81,25 @@ void main() {
       await tester.tap(find.text(AppStrings.scanManualSubmitCta));
       await tester.pumpAndSettle();
       expect(manualSubmitted, 'B 1234 XYZ');
+
+      // Tanpa onBack, tombol X (Icons.close) tidak ditampilkan.
+      expect(find.byIcon(Icons.close), findsNothing);
+
+      // Token hex QR 64 karakter dipertahankan dalam huruf kecil.
+      final upperHexToken = 'A1B2C3D4' * 8;
+      await tester.ensureVisible(find.text(AppStrings.scanManualButton));
+      await tester.tap(find.text(AppStrings.scanManualButton));
+      await tester.pumpAndSettle();
+      await tester.enterText(
+        find.descendant(
+          of: find.byType(ManualScanSheet),
+          matching: find.byType(TextFormField),
+        ),
+        upperHexToken,
+      );
+      await tester.tap(find.text(AppStrings.scanManualSubmitCta));
+      await tester.pumpAndSettle();
+      expect(manualSubmitted, upperHexToken.toLowerCase());
     });
   });
 
