@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../../../app/router.dart';
+import '../../../core/constants/user_role.dart';
 import '../../../core/errors/app_failure.dart';
 import '../../../core/utils/validators.dart';
 import '../../auth/presentation/auth_controller.dart';
@@ -15,7 +16,14 @@ import 'scan_screens.dart';
 
 /// Halaman Scan Petugas terhubung ke `mobile_scanner` dan RPC `scan_vehicle` / `scan_by_plate`.
 class OfficerScanPage extends ConsumerStatefulWidget {
-  const OfficerScanPage({super.key});
+  const OfficerScanPage({
+    this.showBackButton = true,
+    this.onBack,
+    super.key,
+  });
+
+  final bool showBackButton;
+  final VoidCallback? onBack;
 
   @override
   ConsumerState<OfficerScanPage> createState() => _OfficerScanPageState();
@@ -197,7 +205,18 @@ class _OfficerScanPageState extends ConsumerState<OfficerScanPage> {
       ),
       onToggleFlash: _toggleFlash,
       onSubmitManual: (input) => _processCode(input, allowPlateFallback: true),
-      onBack: () => context.canPop() ? context.pop() : context.go(AppRouter.home),
+      onBack: !widget.showBackButton
+          ? null
+          : (widget.onBack ??
+              () {
+                if (context.canPop()) {
+                  context.pop();
+                } else {
+                  final role =
+                      ref.read(authSessionProvider).role ?? UserRole.user;
+                  context.go(RoleRouteGuard.defaultHomeForRole(role));
+                }
+              }),
     );
   }
 }

@@ -72,7 +72,7 @@ void main() {
       );
     });
 
-    test('mengizinkan officer mengakses /scan namun tidak /admin', () {
+    test('mengizinkan officer mengakses /scan namun tidak /admin atau /home/*', () {
       expect(
         RoleRouteGuard.evaluate(
           location: AppRouter.scan,
@@ -89,9 +89,25 @@ void main() {
         ),
         AppRouter.scan,
       );
+      expect(
+        RoleRouteGuard.evaluate(
+          location: AppRouter.home,
+          isAuthenticated: true,
+          role: UserRole.officer,
+        ),
+        AppRouter.scan,
+      );
+      expect(
+        RoleRouteGuard.evaluate(
+          location: AppRouter.registerVehicle,
+          isAuthenticated: true,
+          role: UserRole.officer,
+        ),
+        AppRouter.scan,
+      );
     });
 
-    test('mengizinkan admin mengakses /admin dan /scan', () {
+    test('mengizinkan admin mengakses /admin, /scan, dan /home', () {
       expect(
         RoleRouteGuard.evaluate(
           location: AppRouter.admin,
@@ -103,6 +119,14 @@ void main() {
       expect(
         RoleRouteGuard.evaluate(
           location: AppRouter.scan,
+          isAuthenticated: true,
+          role: UserRole.admin,
+        ),
+        isNull,
+      );
+      expect(
+        RoleRouteGuard.evaluate(
+          location: AppRouter.home,
           isAuthenticated: true,
           role: UserRole.admin,
         ),

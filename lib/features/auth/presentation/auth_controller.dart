@@ -34,6 +34,8 @@ class AuthSessionState {
 /// Controller Riverpod 3 untuk sinkronisasi sesi Supabase Auth & profil `public.users`.
 class AuthSessionNotifier extends Notifier<AuthSessionState> {
   StreamSubscription<AuthState>? _subscription;
+  int _requestSeq = 0;
+  bool _authOpInFlight = false;
 
   @override
   AuthSessionState build() {
@@ -41,8 +43,9 @@ class AuthSessionNotifier extends Notifier<AuthSessionState> {
     _subscription?.cancel();
     _subscription = repo.authStateChanges.listen((event) {
       if (event.session == null) {
+        ++_requestSeq;
         state = const AuthSessionState(isLoading: false);
-      } else {
+      } else if (!_authOpInFlight) {
         refreshProfile();
       }
     });
@@ -53,12 +56,20 @@ class AuthSessionNotifier extends Notifier<AuthSessionState> {
   }
 
   Future<void> refreshProfile() async {
+    final seq = ++_requestSeq;
     final repo = ref.read(authRepositoryProvider);
     try {
       final profile = await repo.getCurrentProfile();
+      if (seq != _requestSeq) return;
       state = AuthSessionState(isLoading: false, profile: profile);
     } catch (_) {
-      state = const AuthSessionState(isLoading: false);
+      if (seq != _requestSeq) return;
+      final currentUserId = repo.currentUser?.id;
+      if (currentUserId != null && state.profile?.id == currentUserId) {
+        state = state.copyWith(isLoading: false);
+      } else {
+        state = const AuthSessionState(isLoading: false);
+      }
     }
   }
 
@@ -66,12 +77,22 @@ class AuthSessionNotifier extends Notifier<AuthSessionState> {
     required String email,
     required String password,
   }) async {
-    final profile = await ref.read(authRepositoryProvider).signInWithEmail(
-          email: email,
-          password: password,
-        );
-    state = AuthSessionState(isLoading: false, profile: profile);
-    return profile;
+    final seq = ++_requestSeq;
+    _authOpInFlight = true;
+    try {
+      final profile = await ref.read(authRepositoryProvider).signInWithEmail(
+            email: email,
+            password: password,
+          );
+      if (seq == _requestSeq) {
+        state = AuthSessionState(isLoading: false, profile: profile);
+      }
+      return profile;
+    } finally {
+      if (seq == _requestSeq) {
+        _authOpInFlight = false;
+      }
+    }
   }
 
   Future<SignUpResult> signUp({
@@ -80,18 +101,28 @@ class AuthSessionNotifier extends Notifier<AuthSessionState> {
     required String password,
     String? phone,
   }) async {
-    final result = await ref.read(authRepositoryProvider).signUp(
-          name: name,
-          email: email,
-          password: password,
-          phone: phone,
-        );
-    if (!result.requiresEmailConfirmation && result.profile != null) {
-      state = AuthSessionState(isLoading: false, profile: result.profile);
-    } else {
-      state = const AuthSessionState(isLoading: false);
+    final seq = ++_requestSeq;
+    _authOpInFlight = true;
+    try {
+      final result = await ref.read(authRepositoryProvider).signUp(
+            name: name,
+            email: email,
+            password: password,
+            phone: phone,
+          );
+      if (seq == _requestSeq) {
+        if (!result.requiresEmailConfirmation && result.profile != null) {
+          state = AuthSessionState(isLoading: false, profile: result.profile);
+        } else {
+          state = const AuthSessionState(isLoading: false);
+        }
+      }
+      return result;
+    } finally {
+      if (seq == _requestSeq) {
+        _authOpInFlight = false;
+      }
     }
-    return result;
   }
 
   Future<void> resetPassword(String email) {
@@ -99,8 +130,12 @@ class AuthSessionNotifier extends Notifier<AuthSessionState> {
   }
 
   Future<void> signOut() async {
+    final seq = ++_requestSeq;
+    _authOpInFlight = false;
     await ref.read(authRepositoryProvider).signOut();
-    state = const AuthSessionState(isLoading: false);
+    if (seq == _requestSeq) {
+      state = const AuthSessionState(isLoading: false);
+    }
   }
 }
 

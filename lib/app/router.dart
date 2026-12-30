@@ -10,7 +10,7 @@ import '../features/auth/presentation/login_page.dart';
 import '../features/auth/presentation/register_page.dart';
 import '../features/history/presentation/parking_history_page.dart';
 import '../features/qr/presentation/vehicle_qr_page.dart';
-import '../features/scan/presentation/officer_scan_page.dart';
+import '../features/scan/presentation/officer_shell_page.dart';
 import '../features/vehicle/presentation/user_shell_page.dart';
 import '../features/vehicle/presentation/vehicle_registration_page.dart';
 
@@ -45,6 +45,12 @@ class RoleRouteGuard {
 
     if (location.startsWith(AppRouter.scan) && !currentRole.canScan) {
       return defaultHomeForRole(currentRole);
+    }
+
+    if (currentRole == UserRole.officer &&
+        (location == AppRouter.home ||
+            location.startsWith('${AppRouter.home}/'))) {
+      return AppRouter.scan;
     }
 
     return null;
@@ -112,13 +118,22 @@ class AppRouter {
         ),
         GoRoute(
           path: scan,
-          builder: (context, state) => const OfficerScanPage(),
+          builder: (context, state) => const OfficerShellPage(),
         ),
         GoRoute(
           path: history,
-          builder: (context, state) => ParkingHistoryPage(
-            onBack: () =>
-                context.canPop() ? context.pop() : context.go(AppRouter.home),
+          builder: (context, state) => Consumer(
+            builder: (context, ref, _) => ParkingHistoryPage(
+              onBack: () {
+                if (context.canPop()) {
+                  context.pop();
+                } else {
+                  final role =
+                      ref.read(authSessionProvider).role ?? UserRole.user;
+                  context.go(RoleRouteGuard.defaultHomeForRole(role));
+                }
+              },
+            ),
           ),
         ),
         GoRoute(
